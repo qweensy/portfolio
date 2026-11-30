@@ -142,9 +142,17 @@ import "../styles/global.css";
     document.getElementById("close-srv").addEventListener("click",function(){sm.classList.remove("open")});
     document.getElementById("close-srv-btn").addEventListener("click",function(){sm.classList.remove("open")});
     sm.addEventListener("click",function(e){if(e.target===sm)sm.classList.remove("open")});
+      document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="mailto:"]');
+      if (link) {
+        e.preventDefault();
+        window.open(link.href, '_blank', 'noopener,noreferrer');
+      }
+    });
   </script>
 </body>
 </html>
+
 
 
 
