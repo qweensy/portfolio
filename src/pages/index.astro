@@ -1,198 +1,151 @@
-﻿---
-import "../styles/global.css";
----
-<!doctype html>
-<html lang="de" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Illia Bortnychuk – Web Design & Digitale Speisekarten</title>
-  <meta name="description" content="Illia Bortnychuk – Schnelle Websites und digitale Speisekarten zum fairen Festpreis." />
-  <link rel="canonical" href="https://portfolio-trier.vercel.app/" />
-  <meta property="og:image" content="https://portfolio-trier.vercel.app/illia-hero.jpg" />
-  <link href="https://fonts.://googleapis.com" rel="stylesheet" />
-  <style is:global>
-    html { scroll-behavior: smooth; }
-    body { background: #060609; color: #f4f4f5; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
-    .aurora { position: fixed; inset: -15%; z-index: -1; pointer-events: none; background: radial-gradient(circle at 20% 25%, rgba(37,99,235,0.3), transparent 45%), radial-gradient(circle at 80% 20%, rgba(124,58,237,0.22), transparent 42%), radial-gradient(circle at 50% 80%, rgba(16,185,129,0.15), transparent 45%); animation: drift 12s ease-in-out infinite alternate; }
-    @keyframes drift { 0% { transform: translate3d(-2%,-2%,0) scale(1); } 100% { transform: translate3d(3%,4%,0) scale(1.08); } }
-    .grid-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%); }
-    #page-shell { position: relative; background: rgba(11,11,16,0.82); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 90px rgba(0,0,0,0.85); }
-    .bento { position: relative; overflow: hidden; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-    .bento::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(350px circle at var(--mx, 50%) var(--my, 50%), rgba(59,130,246,0.2), transparent 65%); opacity: 0; transition: opacity 0.3s ease; }
-    .bento:hover::before { opacity: 1; }
-    .bento:hover { border-color: rgba(96,165,250,0.55); box-shadow: 0 20px 50px -12px rgba(37,99,235,0.35); }
-    .btn-shine { position: relative; overflow: hidden; transition: transform 0.22s ease, box-shadow 0.22s ease; }
-    .btn-shine::after { content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); transform: skewX(-20deg); transition: left 0.55s ease; }
-    .btn-shine:hover::after { left: 145%; }
-    .btn-shine:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 32px -4px rgba(37,99,235,0.7); }
-    .lbtn { position: relative; overflow: hidden; z-index: 1; transition: color 0.35s ease; }
-    .lbtn-fill { position: absolute; inset: 0; border-radius: 9999px; background: linear-gradient(135deg, #1d4ed8, #3b82f6, #60a5fa); z-index: -1; transform: scale(0); opacity: 0; transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease; }
-    .lbtn.active .lbtn-fill { transform: scale(1); opacity: 1; box-shadow: 0 0 14px rgba(59,130,246,0.75); }
-    .lang-spark { position: fixed; width: 6px; height: 6px; border-radius: 9999px; pointer-events: none; z-index: 9999; background: #3b82f6; box-shadow: 0 0 10px #60a5fa, 0 0 4px #ffffff; transition: transform 0.65s cubic-bezier(0.22,1,0.36,1), opacity 0.65s ease; }
-    .text-morph { transition: opacity 0.22s ease, filter 0.22s ease; }
-    .text-morph.switching { opacity: 0; filter: blur(5px); }
-    .modal-bg { position: fixed; inset: 0; z-index: 100; background: rgba(4,4,7,0.82); backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-    .modal-bg.open { opacity: 1; pointer-events: auto; }
-    .modal-box { transform: scale(0.93) translateY(14px); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1); }
-    .modal-bg.open .modal-box { transform: scale(1) translateY(0); }
-  </style>
-</head>
-<body class="px-4 py-6 sm:px-8 sm:py-12">
-  <div class="aurora"></div><div class="grid-bg"></div>
-  <div id="page-shell" class="mx-auto max-w-4xl rounded-[28px] p-6 sm:p-10">
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
-      <div class="flex items-center gap-3">
-        <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span></span>
-        <div><div class="text-sm font-semibold text-white">Illia Bortnychuk</div><div data-t="role" class="text-morph text-xs text-zinc-400">Web Studio • Verfügbar für Projekte</div></div>
-      </div>
-      <div class="flex items-center gap-5">
-        <nav class="hidden gap-5 text-xs font-medium text-zinc-400 sm:flex">
-          <a href="#prices" data-scroll="#prices" data-t="nav_prices" class="text-morph transition hover:text-white">Preise</a>
-          <a href="#contact" data-scroll="#contact" data-t="nav_contact" class="text-morph transition hover:text-white">Kontakt</a>
-        </nav>
-        <div class="flex gap-1 rounded-full border border-white/10 bg-white/5 p-1">
-          <button data-l="de" class="lbtn active rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-white"><span class="lbtn-fill"></span>DE</button>
-          <button data-l="en" class="lbtn rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-zinc-400 hover:text-white"><span class="lbtn-fill"></span>EN</button>
-          <button data-l="fr" class="lbtn rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-zinc-400 hover:text-white"><span class="lbtn-fill"></span>FR</button>
-          <button data-l="uk" class="lbtn rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-zinc-400 hover:text-white"><span class="lbtn-fill"></span>UK</button>
-          <button data-l="ru" class="lbtn rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-zinc-400 hover:text-white"><span class="lbtn-fill"></span>RU</button>
-        </div>
-      </div>
-    </header>
-    <section class="flex flex-col items-center gap-8 py-10 sm:flex-row">
-      <div class="flex-1">
-        <div data-t="badge" class="text-morph inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">⚡ 48h Umsetzung • Festpreis-Garantie</div>
-        <h1 data-t="h1" class="text-morph mt-4 text-3xl leading-[1.12] text-white sm:text-5xl" style="font-family:'Instrument Serif',serif;">Moderne Websites und digitale Speisekarten, die Kunden überzeugen.</h1>
-        <p data-t="sub" class="text-morph mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">Ich entwickle ultraschnelle, mobil optimierte Internetseiten für Bäckereien, Cafés und Unternehmen – klar strukturiert, mehrsprachig und ohne teure Agentur-Verträge.</p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href="#contact" data-scroll="#contact" data-t="cta" class="text-morph btn-shine rounded-full bg-blue-600 px-6 py-3 text-xs font-semibold text-white">Projekt anfragen</a>
-          <a href="#proj" data-scroll="#proj" data-t="see_demo" class="text-morph rounded-full border border-white/15 bg-white/5 px-6 py-3 text-xs font-medium text-zinc-200 transition hover:bg-white/10">Live-Beispiel ↓</a>
-        </div>
-      </div>
-      <button id="open-photo" type="button" aria-label="Foto vergrößern" class="bento group relative w-48 shrink-0 cursor-zoom-in rounded-2xl p-1 text-left sm:w-56">
-        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-blue-600 to-indigo-400 opacity-35 blur-md transition group-hover:opacity-70"></div>
-        <img src="/illia-hero.jpg" alt="Illia Bortnychuk" class="relative aspect-[3/4] w-full rounded-xl object-cover object-[35%_20%] transition duration-500 group-hover:scale-[1.03]" />
-      </button>
-    </section>
-    <section id="proj" class="border-t border-white/10 py-10">
-      <div data-t="proj_h" class="text-morph text-[11px] font-semibold tracking-widest text-blue-400 uppercase">01 • Aktuelles Referenzprojekt</div>
-      <a href="https://baeckerei-kirwald.vercel.app" target="_blank" rel="noopener" class="bento mt-4 block cursor-pointer rounded-2xl p-6 sm:p-7">
-        <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-xl font-semibold text-white">Bäckerei Kirwald Trier</h2><span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-0.5 text-xs font-medium text-amber-300">Johannisstraße 27</span></div>
-        <p data-t="p1" class="text-morph mt-3 text-sm leading-relaxed text-zinc-400">Komplette Website mit digitaler Speisekarte (Focaccia, Byrek, Spezialitäten), veganen Kennzeichnungen (V), Google Maps Integration und Direkt-Anruf.</p>
-        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex gap-2 text-[11px] text-zinc-400"><span class="rounded-md bg-white/5 px-2.5 py-1">Mobile-First</span><span class="rounded-md bg-white/5 px-2.5 py-1">QR-Menü</span><span class="rounded-md bg-white/5 px-2.5 py-1">SEO-Ready</span></div>
-          <span data-t="click_open" class="text-morph text-xs font-medium text-blue-400">Klicken zum Öffnen ↗</span>
-        </div>
-      </a>
-    </section>
-    <section id="prices" class="border-t border-white/10 py-10">
-      <div data-t="srv_h" class="text-morph text-[11px] font-semibold tracking-widest text-blue-400 uppercase">02 • Leistungen & Festpreise</div>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        <button type="button" data-srv="s1" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s1" class="text-morph text-base text-white">One-Page Website</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">400 €</span></div><p data-t="s1d" class="text-morph mt-2 text-xs text-zinc-400">Inkl. digitaler Speisekarte, Google Maps, Kontakt & Mehrsprachigkeit</p></button>
-        <button type="button" data-srv="s2" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s2" class="text-morph text-base text-white">Digitale Speisekarte & QR</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">200 €</span></div><p data-t="s2d" class="text-morph mt-2 text-xs text-zinc-400">Perfekt für Tische & Schaufenster inkl. druckfertigem QR-Code</p></button>
-        <button type="button" data-srv="s3" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s3" class="text-morph text-base text-white">Google Maps Boost</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">150 €</span></div><p data-t="s3d" class="text-morph mt-2 text-xs text-zinc-400">Lokale Sichtbarkeit & Google-Profil gezielt optimieren</p></button>
-        <button type="button" data-srv="s4" class="srv-card bento cursor-pointer rounded-2xl border-blue-500/30 bg-blue-500/[0.06] p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s4" class="text-morph text-base text-white">Komplett-Paket</strong><span class="rounded-full bg-blue-600 px-3 py-1 text-sm font-bold text-white">500 €</span></div><p data-t="s4d" class="text-morph mt-2 text-xs text-zinc-300">Website + eigene .de-Domain + SSL + komplette Einrichtung</p></button>
-      </div>
-    </section>
-    <footer id="contact" class="border-t border-white/10 pt-10">
-      <div data-t="cnt_h" class="text-morph text-[11px] font-semibold tracking-widest text-blue-400 uppercase">03 • Kontakt</div>
-      <div class="bento mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
-        <div><div class="text-base font-semibold text-white">Illia Bortnychuk</div><div data-t="fsub" class="text-morph mt-0.5 text-xs text-zinc-400">Webdesign & Digitale Lösungen • Antwort innerhalb von 2 Stunden</div></div>
-        <a href="mailto:iliabortnichuk@gmail.com" class="btn-shine rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white">iliabortnichuk@gmail.com</a>
-      </div>
-      <p class="mt-6 text-xs text-zinc-500">© 2026 Illia Bortnychuk • Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
-    </footer>
-  </div>
-
-  <!-- MODAL PHOTO -->
-  <div id="photo-modal" class="modal-bg">
-    <div class="modal-box relative max-w-md rounded-3xl border border-white/15 bg-[#0c0c12] p-3 shadow-2xl">
-      <button id="close-photo" type="button" class="absolute top-5 right-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-sm text-white backdrop-blur transition hover:bg-blue-600">✕</button>
-      <img src="/illia-hero.jpg" alt="Illia Bortnychuk" class="max-h-[78vh] w-full rounded-2xl object-cover" />
-      <div class="px-2 pt-3 pb-1 text-center text-xs text-zinc-400">Illia Bortnychuk • Web Designer & Developer (Trier)</div>
-    </div>
-  </div>
-
-  <!-- MODAL SERVICE -->
-  <div id="srv-modal" class="modal-bg">
-    <div class="modal-box relative w-full max-w-xl rounded-3xl border border-white/15 bg-[#0d0d14]/95 p-6 shadow-2xl sm:p-8">
-      <button id="close-srv" type="button" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm text-zinc-300 transition hover:bg-blue-600 hover:text-white">✕</button>
-      <div class="flex items-center gap-3">
-        <h3 id="m-title" class="text-2xl font-normal text-white" style="font-family:'Instrument Serif',serif;"></h3>
-        <span id="m-price" class="rounded-full bg-blue-600 px-3 py-0.5 text-xs font-bold text-white"></span>
-      </div>
-      <p id="m-body" class="mt-4 text-sm leading-relaxed text-zinc-300"></p>
-      <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-        <a id="m-order" href="mailto:iliabortnichuk@gmail.com" class="btn-shine rounded-full bg-blue-600 px-6 py-2.5 text-xs font-semibold text-white">Jetzt anfragen →</a>
-        <button id="close-srv-btn" type="button" class="rounded-full border border-white/15 px-4 py-2 text-xs text-zinc-400 hover:text-white">Schließen</button>
-      </div>
-    </div>
-  </div>
-      fr: {
-        role:"Web Studio • Disponible pour projets", nav_prices:"Tarifs", nav_contact:"Contact", badge:"⚡ Livraison 48h • Prix fixe garanti",
-        h1:"Des sites web modernes et menus numériques qui convainquent vos clients.",
-        sub:"Je crée des sites ultra-rapides et adaptés aux mobiles pour boulangeries, cafés et entreprises – structurés, multilingues et sans frais d'agence.",
-        cta:"Demander un devis", see_demo:"Voir l'exemple ↓", proj_h:"01 • Projet Récent", click_open:"Cliquer pour ouvrir ↗",
-        p1:"Site complet avec carte numérique (Focaccia, Byrek, spécialités), mentions véganes (V), Google Maps et appel direct.",
-        srv_h:"02 • Services & Prix Fixes", cnt_h:"03 • Contact", fsub:"Design Web & Solutions Digitales • Réponse sous 2 heures",
-        s1:"Site Vitrine One-Page", s1d:"Carte numérique, Google Maps, contact & multilingue inclus",
-        s2:"Menu Numérique & QR", s2d:"Idéal pour tables & vitrines avec QR code prêt à imprimer",
-        s3:"Boost Google Maps", s3d:"Optimiser la visibilité locale et votre fiche Google",
-        s4:"Forfait Complet", s4d:"Site web + nom de domaine + SSL + configuration complète",
-        order:"Commander →", close:"Fermer",
-        details: {
-          s1: { price:"400 €", body:"Vous obtenez un site sur mesure, ultra-rapide et pensé pour mobile. Vos clients trouvent immédiatement vos produits, horaires, itinéraire Google Maps et peuvent appeler en un clic. Multilingue inclus pour attirer aussi les touristes." },
-          s2: { price:"200 €", body:"Fini les frais de réimpression : votre carte s'ouvre instantanément par QR code sur le téléphone de vos clients avec indications véganes (V) et tarifs à jour. QR codes prêts à imprimer inclus." },
-          s3: { price:"150 €", body:"Plus de 80 % des clients locaux cherchent d'abord sur Google Maps. J'optimise votre fiche Google avec photos, mots-clés locaux et structure pour attirer davantage de clients chaque jour." },
-          s4: { price:"500 €", body:"La solution clé en main : site web complet avec menu numérique, nom de domaine personnalisé, certificat SSL, indexation Google et configuration intégrale en 48 heures sans abonnement." }
-        }
-      },
-      uk: {
-        role:"Web Studio • Відкритий до нових проєктів", nav_prices:"Ціни", nav_contact:"Контакти", badge:"⚡ Запуск за 48 год • Фіксована ціна",
-        h1:"Сучасні сайти та цифрові меню, які приводять клієнтів.",
-        sub:"Я розробляю надшвидкі сайти для пекарень, кавʼярень та бізнесу – зрозумілі, багатомовні та без переплат великим агенціям.",
-        cta:"Замовити сайт", see_demo:"Дивитись приклад ↓", proj_h:"01 • Актуальний проєкт", click_open:"Натисніть, щоб відкрити ↗",
-        p1:"Повноцінний сайт із цифровим меню (фокача, бурек, страви), веганськими позначками (V), Google Картами та кнопкою дзвінка.",
-        srv_h:"02 • Послуги та фіксовані ціни", cnt_h:"03 • Контакти", fsub:"Вебдизайн та цифрові рішення • Відповідь протягом 2 годин",
-        s1:"Односторінковий сайт", s1d:"Цифрове меню, Google Карти, контакти та кілька мов",
-        s2:"Цифрове меню та QR", s2d:"Для столиків і вітрин з готовим до друку QR-кодом",
-        s3:"Google Maps Boost", s3d:"Оптимізація видимості в Google та локальному пошуку",
-        s4:"Пакет «Під ключ»", s4d:"Сайт + власний домен + SSL + повне налаштування",
-        order:"Замовити →", close:"Закрити",
-        details: {
-          s1: { price:"400 €", body:"Ви отримуєте сучасний, надшвидкий сайт, ідеально адаптований під смартфони. Клієнти одразу бачать асортимент, графік роботи, маршрут у Google Картах і можуть зателефонувати одним дотиком. Мультимовність допомагає залучати як місцевих, так і туристів." },
-          s2: { price:"200 €", body:"Більше жодних витрат на передрук паперових меню: ваша вітрина відкривається миттєво за QR-кодом у телефоні гостя — з веганськими позначками (V) та актуальними цінами. У комплекті готові до друку QR-макети для столиків і вітрини." },
-          s3: { price:"150 €", body:"Понад 80% місцевих клієнтів шукають заклади через Google Карти. Я оптимізую ваш профіль Google (фото, ключові запити, категорії та структуру), щоб ваш бізнес піднімався вище в пошуку та щодня приводив нових відвідувачів." },
-          s4: { price:"500 €", body:"Повний запуск бізнесу в мережі «під ключ»: готовий сайт із цифровим меню, власний домен, захист SSL, підключення до пошуку Google та повне технічне налаштування за 48 годин без щомісячних абонплат." }
-        }
-      },
-      ru: {
-        role:"Web Studio • Открыт для новых проектов", nav_prices:"Цены", nav_contact:"Контакты", badge:"⚡ Запуск за 48 ч • Фиксированная цена",
-        h1:"Современные сайты и цифровые меню, которые приводят клиентов.",
-        sub:"Я разрабатываю сверхбыстрые сайты для пекарен, кафе и бизнеса – понятные, мультиязычные и без переплат большим агентствам.",
-        cta:"Обсудить сайт", see_demo:"Смотреть пример ↓", proj_h:"01 • Актуальный проект", click_open:"Нажмите, чтобы открыть ↗",
-        p1:"Полноценный сайт с цифровым меню (фокачча, бурек, блюда), отметками веганских позиций (V), Google Картами и кнопкой звонка.",
-        srv_h:"02 • Услуги и фиксированные цены", cnt_h:"03 • Контакты", fsub:"Веб-дизайн и цифровые решения • Ответ в течение 2 часов",
-        s1:"Одностраничный сайт", s1d:"Цифровое меню, Google Карты, контакты и перевод на языки",
-        s2:"Цифровое меню и QR", s2d:"Для столиков и витрин с готовым к печати QR-кодом",
-        s3:"Google Maps Boost", s3d:"Оптимизация видимости в Google и локальном поиске",
-        s4:"Пакет «Под ключ»", s4d:"Сайт + собственный домен + SSL + полная настройка",
-        order:"Заказать →", close:"Закрыть",
-        details: {
-          s1: { price:"400 €", body:"Вы получаете современный, сверхбыстрый сайт, созданный специально под смартфоны. Посетители сразу видят весь ассортимент, часы работы, маршрут на Google Картах и могут позвонить или сделать предзаказ в один клик. Мультиязычность помогает привлекать как местных жителей, так и туристов." },
-          s2: { price:"200 €", body:"Больше никаких трат на перепечатку бумажных меню при смене цен: ваше меню открывается мгновенно по QR-коду на экране телефона гостя — с отметками веганских позиций (V) и актуальными ценами. В комплекте готовые к печати QR-таблички для столиков и витрины." },
-          s3: { price:"150 €", body:"Более 80% клиентов находят заведения рядом через Google Карты. Я грамотно оформляю и оптимизирую вашу карточку Google (фото, поисковые запросы, категории и отзывы), чтобы ваш бизнес выходил в топ по городу и ежедневно приводил новых покупателей." },
-          s4: { price:"500 €", body:"Полный запуск вашего бизнеса в интернете «под ключ»: готовый сайт с цифровым меню, ваш собственный домен, SSL-сертификат безопасности, добавление в поиск Google и полная техническая настройка за 48 часов — без ежемесячной абонентской платы." }
-        }
+﻿<script is:inline>
+  function smoothScrollTo(targetY, duration) {
+    var startY = window.scrollY, diff = targetY - startY, startTime = null;
+    function step(ts) {
+      if (!startTime) startTime = ts;
+      var p = Math.min((ts - startTime) / (duration || 950), 1);
+      var ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, startY + diff * ease);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll("[data-scroll]").forEach(function(el) {
+    el.addEventListener("click", function(e) {
+      var target = document.querySelector(el.getAttribute("data-scroll"));
+      if (!target) return;
+      e.preventDefault();
+      smoothScrollTo(target.getBoundingClientRect().top + window.scrollY - 24, 950);
+    });
+  });
+  document.querySelectorAll(".bento").forEach(function(c) {
+    c.addEventListener("mousemove", function(e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+  function flyParticles(fromBtn, toBtn) {
+    var r1 = fromBtn.getBoundingClientRect(), r2 = toBtn.getBoundingClientRect();
+    for (var i = 0; i < 24; i++) {
+      (function(idx) {
+        var dot = document.createElement("span");
+        dot.className = "lang-spark";
+        var sx = r1.left + r1.width * (0.2 + Math.random() * 0.6);
+        var sy = r1.top + r1.height * (0.2 + Math.random() * 0.6);
+        var tx = r2.left + r2.width * (0.2 + Math.random() * 0.6) - sx;
+        var ty = r2.top + r2.height * (0.2 + Math.random() * 0.6) - sy;
+        dot.style.left = sx + "px"; dot.style.top = sy + "px";
+        document.body.appendChild(dot);
+        setTimeout(function() { dot.style.transform = "translate(" + tx + "px, " + ty + "px) scale(0.4)"; dot.style.opacity = "0"; }, idx * 18);
+        setTimeout(function() { dot.remove(); }, 850);
+      })(i);
+    }
+  }
+  var d = {
+    de: {
+      role:"Web Studio • Verfügbar für Projekte", nav_prices:"Preise", nav_contact:"Kontakt", badge:"⚡ 48h Umsetzung • Festpreis-Garantie",
+      h1:"Moderne Websites und digitale Speisekarten, die Kunden überzeugen.",
+      sub:"Ich entwickle ultraschnelle, mobil optimierte Internetseiten für Bäckereien, Cafés und Unternehmen – klar strukturiert, mehrsprachig und ohne teure Agentur-Verträge.",
+      cta:"Projekt anfragen", see_demo:"Live-Beispiel ↓", proj_h:"01 • Aktuelles Referenzprojekt", click_open:"Klicken zum Öffnen ↗",
+      p1:"Komplette Website mit digitaler Speisekarte (Focaccia, Byrek, Spezialitäten), veganen Kennzeichnungen (V), Google Maps Integration und Direkt-Anruf.",
+      srv_h:"02 • Leistungen & Festpreise", cnt_h:"03 • Kontakt", fsub:"Webdesign & Digitale Lösungen • Antwort innerhalb von 2 Stunden",
+      s1:"One-Page Website", s1d:"Inkl. digitaler Speisekarte, Google Maps, Kontakt & Mehrsprachigkeit",
+      s2:"Digitale Speisekarte & QR", s2d:"Perfekt für Tische & Schaufenster inkl. druckfertigem QR-Code",
+      s3:"Google Maps Boost", s3d:"Lokale Sichtbarkeit & Google-Profil gezielt optimieren",
+      s4:"Komplett-Paket", s4d:"Website + eigene .de-Domain + SSL + komplette Einrichtung",
+      order:"Jetzt anfragen →", close:"Schließen",
+      details: {
+        s1: { price:"400 €", body:"Sie erhalten eine maßgeschneiderte, extrem schnelle Website, die auf jedem Smartphone sofort überzeugt. Gäste finden alle Produkte, Öffnungszeiten, Anfahrt per Google Maps und können direkt per Klick anrufen oder vorbestellen. Inklusive Mehrsprachigkeit für internationale Besucher und Touristen." },
+        s2: { price:"200 €", body:"Schluss mit veralteten Papierkarten und Neudruck-Kosten: Ihre Speisekarte öffnet sich blitzschnell per QR-Code auf dem Handy Ihrer Gäste – inklusive Allergenen, veganen Symbolen (V) und aktuellen Preisen. Sie erhalten zusätzlich druckfertige QR-Aufsteller für Tische und Schaufenster." },
+        s3: { price:"150 €", body:"Über 80 % der lokalen Kunden suchen zuerst bei Google Maps. Ich optimiere Ihr Unternehmensprofil mit professionellen Fotos, relevanten Suchbegriffen, Kategorien und Bewertungs-Strategie – damit Ihr Geschäft bei Suchanfragen in Ihrer Stadt ganz oben erscheint und täglich neue Laufkundschaft anzieht." },
+        s4: { price:"500 €", body:"Das Rundum-sorglos-Paket für Ihren professionellen Start: Sie erhalten die komplette Website mit digitaler Speisekarte, Ihre eigene .de-Wunschdomain, sicheres SSL-Zertifikat, Google-Indexierung und die vollständige technische Einrichtung innerhalb von 48 Stunden – ohne laufende Agentur-Gebühren." }
       }
-    };
-    let curLang = "de";
-    const btns = document.querySelectorAll(".lbtn");
-    let activeBtn = btns.item(0);
+    },
+    en: {
+      role:"Web Studio • Available for projects", nav_prices:"Prices", nav_contact:"Contact", badge:"⚡ 48h Delivery • Fixed Price Guarantee",
+      h1:"Modern websites and digital menus that convert visitors into customers.",
+      sub:"I build ultra-fast, mobile-first websites for bakeries, cafés, and businesses – cleanly structured, multilingual, and without expensive agency retainers.",
+      cta:"Start a project", see_demo:"Live Example ↓", proj_h:"01 • Featured Client Project", click_open:"Click to open ↗",
+      p1:"Complete website with digital menu (Focaccia, Byrek, specialties), vegan labels (V), Google Maps integration, and one-tap phone call.",
+      srv_h:"02 • Services & Fixed Prices", cnt_h:"03 • Contact", fsub:"Web Design & Digital Solutions • Reply within 2 hours",
+      s1:"One-Page Website", s1d:"Incl. digital menu, Google Maps, contact & multi-language",
+      s2:"Digital Menu & QR", s2d:"Perfect for tables & shop windows incl. print-ready QR code",
+      s3:"Google Maps Boost", s3d:"Optimize local visibility & Google Business profile",
+      s4:"All-In Package", s4d:"Website + custom domain + SSL + full setup",
+      order:"Inquire now →", close:"Close",
+      details: {
+        s1: { price:"400 €", body:"You get a custom, lightning-fast website designed to convert smartphone visitors into real customers. Guests immediately see your products, opening hours, Google Maps directions, and can call with a single tap. Includes multi-language support for locals and tourists." },
+        s2: { price:"200 €", body:"No more outdated paper menus or reprinting costs: your menu opens instantly via QR code on your guests' phones, complete with vegan tags (V) and up-to-date prices. Includes print-ready QR designs for tables and shop windows." },
+        s3: { price:"150 €", body:"Over 80% of local customers search on Google Maps first. I optimize your Google Business profile with high-impact photos, local keywords, categories, and review triggers so your business ranks higher and attracts steady walk-in traffic." },
+        s4: { price:"500 €", body:"The complete turnkey launch: your custom website with digital menu, your own domain name, SSL security certificate, Google Search indexing, and full technical setup delivered in 48 hours – with zero monthly agency fees." }
+      }
+    },
+    fr: {
+      role:"Web Studio • Disponible pour projets", nav_prices:"Tarifs", nav_contact:"Contact", badge:"⚡ Livraison 48h • Prix fixe garanti",
+      h1:"Des sites web modernes et menus numériques qui convainquent vos clients.",
+      sub:"Je crée des sites ultra-rapides et adaptés aux mobiles pour boulangeries, cafés et entreprises – structurés, multilingues et sans frais d'agence.",
+      cta:"Demander un devis", see_demo:"Voir l'exemple ↓", proj_h:"01 • Projet Récent", click_open:"Cliquer pour ouvrir ↗",
+      p1:"Site complet avec carte numérique (Focaccia, Byrek, spécialités), mentions véganes (V), Google Maps et appel direct.",
+      srv_h:"02 • Services & Prix Fixes", cnt_h:"03 • Contact", fsub:"Design Web & Solutions Digitales • Réponse sous 2 heures",
+      s1:"Site Vitrine One-Page", s1d:"Carte numérique, Google Maps, contact & multilingue inclus",
+      s2:"Menu Numérique & QR", s2d:"Idéal pour tables & vitrines avec QR code prêt à imprimer",
+      s3:"Boost Google Maps", s3d:"Optimiser la visibilité locale et votre fiche Google",
+      s4:"Forfait Complet", s4d:"Site web + nom de domaine + SSL + configuration complète",
+      order:"Commander →", close:"Fermer",
+      details: {
+        s1: { price:"400 €", body:"Vous obtenez un site sur mesure, ultra-rapide et pensé pour mobile. Vos clients trouvent immédiatement vos produits, horaires, itinéraire Google Maps et peuvent appeler en un clic. Multilingue inclus pour attirer aussi les touristes." },
+        s2: { price:"200 €", body:"Fini les frais de réimpression : votre carte s'ouvre instantanément par QR code sur le téléphone de vos clients avec indications véganes (V) et tarifs à jour. QR codes prêts à imprimer inclus." },
+        s3: { price:"150 €", body:"Plus de 80 % des clients locaux cherchent d'abord sur Google Maps. J'optimise votre fiche Google avec photos, mots-clés locaux et structure pour attirer davantage de clients chaque jour." },
+        s4: { price:"500 €", body:"La solution clé en main : site web complet avec menu numérique, nom de domaine personnalisé, certificat SSL, indexation Google et configuration intégrale en 48 heures sans abonnement." }
+      }
+    },
+    uk: {
+      role:"Web Studio • Відкритий до нових проєктів", nav_prices:"Ціни", nav_contact:"Контакти", badge:"⚡ Запуск за 48 год • Фіксована ціна",
+      h1:"Сучасні сайти та цифрові меню, які приводять клієнтів.",
+      sub:"Я розробляю надшвидкі сайти для пекарень, кавʼярень та бізнесу – зрозумілі, багатомовні та без переплат великим агенціям.",
+      cta:"Замовити сайт", see_demo:"Дивитись приклад ↓", proj_h:"01 • Актуальний проєкт", click_open:"Натисніть, щоб відкрити ↗",
+      p1:"Повноцінний сайт із цифровим меню (фокача, бурек, страви), веганськими позначками (V), Google Картами та кнопкою дзвінка.",
+      srv_h:"02 • Послуги та фіксовані ціни", cnt_h:"03 • Контакти", fsub:"Вебдизайн та цифрові рішення • Відповідь протягом 2 годин",
+      s1:"Односторінковий сайт", s1d:"Цифрове меню, Google Карти, контакти та кілька мов",
+      s2:"Цифрове меню та QR", s2d:"Для столиків і вітрин з готовим до друку QR-кодом",
+      s3:"Google Maps Boost", s3d:"Оптимізація видимості в Google та локальному пошуку",
+      s4:"Пакет «Під ключ»", s4d:"Сайт + власний домен + SSL + повне налаштування",
+      order:"Замовити →", close:"Закрити",
+      details: {
+        s1: { price:"400 €", body:"Ви отримуєте сучасний, надшвидкий сайт, ідеально адаптований під смартфони. Клієнти одразу бачать асортимент, графік роботи, маршрут у Google Картах і можуть зателефонувати одним дотиком. Мультимовність допомагає залучати як місцевих, так і туристів." },
+        s2: { price:"200 €", body:"Більше жодних витрат на передрук паперових меню: ваша вітрина відкривається миттєво за QR-кодом у телефоні гостя — з веганськими позначками (V) та актуальними цінами. У комплекті готові до друку QR-макети для столиків і вітрини." },
+        s3: { price:"150 €", body:"Понад 80% місцевих клієнтів шукають заклади через Google Карти. Я оптимізую ваш профіль Google (фото, ключові запити, категорії та структуру), щоб ваш бізнес піднімався вище в пошуку та щодня приводив нових відвідувачів." },
+        s4: { price:"500 €", body:"Повний запуск бізнесу в мережі «під ключ»: готовий сайт із цифровим меню, власний домен, захист SSL, підключення до пошуку Google та повне технічне налаштування за 48 годин без щомісячних абонплат." }
+      }
+    },
+    ru: {
+      role:"Web Studio • Открыт для новых проектов", nav_prices:"Цены", nav_contact:"Контакты", badge:"⚡ Запуск за 48 ч • Фиксированная цена",
+      h1:"Современные сайты и цифровые меню, которые приводят клиентов.",
+      sub:"Я разрабатываю сверхбыстрые сайты для пекарен, кафе и бизнеса – понятные, мультиязычные и без переплат большим агентствам.",
+      cta:"Обсудить сайт", see_demo:"Смотреть пример ↓", proj_h:"01 • Актуальный проект", click_open:"Нажмите, чтобы открыть ↗",
+      p1:"Полноценный сайт с цифровым меню (фокачча, бурек, блюда), отметками веганских позиций (V), Google Картами и кнопкой звонка.",
+      srv_h:"02 • Услуги и фиксированные цены", cnt_h:"03 • Контакты", fsub:"Веб-дизайн и цифровые решения • Ответ в течение 2 часов",
+      s1:"Одностраничный сайт", s1d:"Цифровое меню, Google Карты, контакты и перевод на языки",
+      s2:"Цифровое меню и QR", s2d:"Для столиков и витрин с готовым к печати QR-кодом",
+      s3:"Google Maps Boost", s3d:"Оптимизация видимости в Google и локальном поиске",
+      s4:"Пакет «Под ключ»", s4d:"Сайт + собственный домен + SSL + полная настройка",
+      order:"Заказать →", close:"Закрыть",
+      details: {
+        s1: { price:"400 €", body:"Вы получаете современный, сверхбыстрый сайт, созданный специально под смартфоны. Посетители сразу видят весь ассортимент, часы работы, маршрут на Google Картах и могут позвонить или сделать предзаказ в один клик. Мультиязычность помогает привлекать как местных жителей, так и туристов." },
+        s2: { price:"200 €", body:"Больше никаких трат на перепечатку бумажных меню при смене цен: ваше меню открывается мгновенно по QR-коду на экране телефона гостя — с отметками веганских позиций (V) и актуальными ценами. В комплекте готовые к печати QR-таблички для столиков и витрины." },
+        s3: { price:"150 €", body:"Более 80% клиентов находят заведения рядом через Google Карты. Я грамотно оформляю и оптимизирую вашу карточку Google (фото, поисковые запросы, категории и отзывы), чтобы ваш бизнес выходил в топ по городу и ежедневно приводил новых покупателей." },
+        s4: { price:"500 €", body:"Полный запуск вашего бизнеса в интернете «под ключ»: готовый сайт с цифровым меню, ваш собственный домен, SSL-сертификат безопасности, добавление в поиск Google и полная техническая настройка за 48 часов — без ежемесячной абонентской платы." }
+      }
+    }
+  };
+  var curLang = "de";
+  var btns = document.querySelectorAll(".lbtn");
+  var activeBtn = btns.item(0);
 
-    btns.forEach(b => b.addEventListener("click", () => {
-      const l = b.dataset.l, t = d[l];
+  btns.forEach(function(b) {
+    b.addEventListener("click", function() {
+      var l = b.getAttribute("data-l"), t = d[l];
       if (!t || b === activeBtn) return;
       flyParticles(activeBtn, b);
       activeBtn.classList.remove("active", "text-white");
@@ -203,36 +156,42 @@ import "../styles/global.css";
       curLang = l;
       document.documentElement.lang = l;
 
-      const ms = document.querySelectorAll(".text-morph");
-      ms.forEach(el => el.classList.add("switching"));
-      setTimeout(() => {
-        document.querySelectorAll("[data-t]").forEach(e => { if (t[e.dataset.t]) e.textContent = t[e.dataset.t]; });
-        ms.forEach(el => el.classList.remove("switching"));
+      var ms = document.querySelectorAll(".text-morph");
+      ms.forEach(function(el) { el.classList.add("switching"); });
+      setTimeout(function() {
+        document.querySelectorAll("[data-t]").forEach(function(e) {
+          var key = e.getAttribute("data-t");
+          if (t[key]) e.textContent = t[key];
+        });
+        ms.forEach(function(el) { el.classList.remove("switching"); });
       }, 220);
-    }));
-
-    const photoModal = document.getElementById("photo-modal");
-    document.getElementById("open-photo")?.addEventListener("click", () => photoModal?.classList.add("open"));
-    document.getElementById("close-photo")?.addEventListener("click", () => photoModal?.classList.remove("open"));
-    photoModal?.addEventListener("click", (e) => { if (e.target === photoModal) photoModal.classList.remove("open"); });
-
-    const srvModal = document.getElementById("srv-modal");
-    document.querySelectorAll(".srv-card").forEach(card => {
-      card.addEventListener("click", () => {
-        const key = card.dataset.srv, t = d[curLang], info = t.details[key];
-        document.getElementById("m-title").textContent = t[key];
-        document.getElementById("m-price").textContent = info.price;
-        document.getElementById("m-body").textContent = info.body;
-        document.getElementById("m-order").textContent = t.order;
-        document.getElementById("close-srv-btn").textContent = t.close;
-        srvModal?.classList.add("open");
-      });
     });
-    document.getElementById("close-srv")?.addEventListener("click", () => srvModal?.classList.remove("open"));
-    document.getElementById("close-srv-btn")?.addEventListener("click", () => srvModal?.classList.remove("open"));
-    srvModal?.addEventListener("click", (e) => { if (e.target === srvModal) srvModal.classList.remove("open"); });
-  </script>
+  });
+
+  var photoModal = document.getElementById("photo-modal");
+  var openPhoto = document.getElementById("open-photo");
+  var closePhoto = document.getElementById("close-photo");
+  if (openPhoto && photoModal) openPhoto.addEventListener("click", function() { photoModal.classList.add("open"); });
+  if (closePhoto && photoModal) closePhoto.addEventListener("click", function() { photoModal.classList.remove("open"); });
+  if (photoModal) photoModal.addEventListener("click", function(e) { if (e.target === photoModal) photoModal.classList.remove("open"); });
+
+  var srvModal = document.getElementById("srv-modal");
+  document.querySelectorAll(".srv-card").forEach(function(card) {
+    card.addEventListener("click", function() {
+      var key = card.getAttribute("data-srv"), t = d[curLang], info = t.details[key];
+      document.getElementById("m-title").textContent = t[key];
+      document.getElementById("m-price").textContent = info.price;
+      document.getElementById("m-body").textContent = info.body;
+      document.getElementById("m-order").textContent = t.order;
+      document.getElementById("close-srv-btn").textContent = t.close;
+      if (srvModal) srvModal.classList.add("open");
+    });
+  });
+  var closeSrv = document.getElementById("close-srv");
+  var closeSrvBtn = document.getElementById("close-srv-btn");
+  if (closeSrv && srvModal) closeSrv.addEventListener("click", function() { srvModal.classList.remove("open"); });
+  if (closeSrvBtn && srvModal) closeSrvBtn.addEventListener("click", function() { srvModal.classList.remove("open"); });
+  if (srvModal) srvModal.addEventListener("click", function(e) { if (e.target === srvModal) srvModal.classList.remove("open"); });
+</script>
 </body>
 </html>
-
-
