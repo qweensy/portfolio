@@ -330,7 +330,7 @@ import "../styles/global.css";
 <div id="rgb-cursor-main" aria-hidden="true"></div>
 <script is:inline>
   (function () {
-    var main = document.getElementById('rgb-cursor-main');
+    if (window.matchMedia('(pointer: coarse)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return; var main = document.getElementById('rgb-cursor-main');
     if (!main) return;
 
     var TRAIL_COUNT = 5;
@@ -428,6 +428,7 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
 
 
 
