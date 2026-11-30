@@ -189,7 +189,7 @@ import "../styles/global.css";
     };
     let curLang = "de";
     const btns = document.querySelectorAll(".lbtn");
-    let activeBtn = btns;
+    let activeBtn = btns.item(0);
 
     btns.forEach(b => b.addEventListener("click", () => {
       const l = b.dataset.l, t = d[l];
@@ -234,3 +234,4 @@ import "../styles/global.css";
   </script>
 </body>
 </html>
+
