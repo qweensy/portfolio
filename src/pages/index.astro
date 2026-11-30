@@ -172,12 +172,12 @@ import "../styles/global.css";
     <section id="prices" class="border-t border-white/10 py-10">
       <div data-t="srv_h" class="text-morph text-[11px] font-semibold tracking-widest text-blue-400 uppercase">02 • Leistungen & Festpreise</div>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        <button type="button" data-srv="s1" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s1" class="text-morph text-base text-white">One-Page Website</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">100 €</span></div><p data-t="s1d" class="text-morph mt-2 text-xs text-zinc-400">Inkl. digitaler Speisekarte, Google Maps, Kontakt & Mehrsprachigkeit</p></button>
-        <button type="button" data-srv="s2" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s2" class="text-morph text-base text-white">Digitale Speisekarte & QR</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">150 €</span></div><p data-t="s2d" class="text-morph mt-2 text-xs text-zinc-400">Perfekt für Tische & Schaufenster inkl. druckfertigem QR-Code</p></button>
-        <button type="button" data-srv="s3" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s3" class="text-morph text-base text-white">Google Maps Boost</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">200 €</span></div><p data-t="s3d" class="text-morph mt-2 text-xs text-zinc-400">Lokale Sichtbarkeit & Google-Profil gezielt optimieren</p></button>
-        <button type="button" data-srv="s4" class="srv-card bento cursor-pointer rounded-2xl border-blue-500/30 bg-blue-500/[0.06] p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s4" class="text-morph text-base text-white">Komplett-Paket</strong><span class="rounded-full bg-blue-600 px-3 py-1 text-sm font-bold text-white">500 €</span></div><p data-t="s4d" class="text-morph mt-2 text-xs text-zinc-300">Website + eigene .de-Domain + SSL + komplette Einrichtung</p></button>
-      </div>
-    </section>
+      <button type="button" data-srv="s3" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s3" class="text-morph text-base text-white">Google Maps Boost</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">100 €</span></div><p data-t="s3d" class="text-morph mt-2 text-xs text-zinc-400">Lokale Sichtbarkeit & Google-Profil gezielt optimieren</p></button>
+      <button type="button" data-srv="s2" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s2" class="text-morph text-base text-white">Digitale Speisekarte & QR</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">150 €</span></div><p data-t="s2d" class="text-morph mt-2 text-xs text-zinc-400">Perfekt für Tische & Schaufenster inkl. druckfertigem QR-Code</p></button>
+      <button type="button" data-srv="s1" class="srv-card bento cursor-pointer rounded-2xl p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s1" class="text-morph text-base text-white">One-Page Website</strong><span class="rounded-full bg-blue-500/15 px-3 py-1 text-sm font-bold text-blue-300">200 €</span></div><p data-t="s1d" class="text-morph mt-2 text-xs text-zinc-400">Inkl. digitaler Speisekarte, Google Maps, Kontakt & Mehrsprachigkeit</p></button>
+      <button type="button" data-srv="s4" class="srv-card bento cursor-pointer rounded-2xl border-blue-500/30 bg-blue-500/[0.06] p-5 text-left"><div class="flex items-center justify-between"><strong data-t="s4" class="text-morph text-base text-white">Komplett-Paket</strong><span class="rounded-full bg-blue-600 px-3 py-1 text-sm font-bold text-white">500 €</span></div><p data-t="s4d" class="text-morph mt-2 text-xs text-zinc-300">Website + eigene .de-Domain + SSL + komplette Einrichtung</p></button>
+    </div>
+  </section>
     <footer id="contact" class="border-t border-white/10 pt-10">
       <div data-t="cnt_h" class="text-morph text-[11px] font-semibold tracking-widest text-blue-400 uppercase">03 • Kontakt</div>
       <div class="bento mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
@@ -447,47 +447,22 @@ import "../styles/global.css";
     window._toastTimer = setTimeout(function() { toast.style.opacity = '0'; }, 4500);
   });
 </script>
-<script>
-  // 1. Гарантированное открытие Gmail при клике на любую кнопку/ссылку почты
-  document.addEventListener('click', function(e) {
-    const link = e.target.closest('a[href^="mailto:"], a[href*="://google.com"], a[data-copy-email]');
-    if (!link) return;
-    e.preventDefault();
-    const email = 'illiabortniichuk@gmail.com';
-    let subject = '';
-    try {
-      const urlObj = new URL(link.href);
-      subject = urlObj.searchParams.get('subject') || urlObj.searchParams.get('su') || '';
-    } catch (_) {}
-    const gmailUrl = 'https://google.com' + encodeURIComponent(email) + (subject ? '&su=' + encodeURIComponent(subject) : '');
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(email).catch(function() {});
-    }
-  }, true);
 
-  // 2. Мгновенное скрытие RGB-курсора при выходе мышки за пределы страницы/окна
+<script>
   (function() {
-    function hideCustomCursor() {
+    function setCursorVis(vis) {
       const main = document.getElementById('rgb-cursor-main');
-      if (main) main.style.opacity = '0';
-      document.querySelectorAll('.rgb-cursor-dot').forEach(function(d) { d.style.opacity = '0'; });
+      if (main) main.style.visibility = vis;
+      document.querySelectorAll('.rgb-cursor-dot').forEach(function(d) { d.style.visibility = vis; });
     }
-    function showCustomCursor() {
-      const main = document.getElementById('rgb-cursor-main');
-      if (main) main.style.opacity = '1';
-      document.querySelectorAll('.rgb-cursor-dot').forEach(function(d) { d.style.opacity = ''; });
-    }
-    document.addEventListener('mouseleave', hideCustomCursor);
-    document.addEventListener('mouseenter', showCustomCursor);
-    window.addEventListener('blur', hideCustomCursor);
-    document.addEventListener('mouseout', function(e) {
-      if (!e.relatedTarget && !e.toElement) hideCustomCursor();
-    });
+    document.addEventListener('mousemove', function() { setCursorVis('visible'); }, { passive: true });
+    document.addEventListener('mouseleave', function() { setCursorVis('hidden'); });
+    window.addEventListener('blur', function() { setCursorVis('hidden'); });
   })();
 </script>
 </body>
 </html>
+
 
 
 
