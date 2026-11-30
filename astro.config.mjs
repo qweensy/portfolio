@@ -1,11 +1,11 @@
 ﻿import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  build: {
-    inlineStylesheets: 'always'
-  },
+  compressHTML: true,
   vite: {
-    plugins: [tailwindcss()]
+    build: {
+      sourcemap: false,
+      minify: 'esbuild'
+    }
   }
 });
