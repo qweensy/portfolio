@@ -426,27 +426,7 @@ import "../styles/global.css";
   })();
 </script>
 
-<script>
-  document.addEventListener('click', function(e) {
-    const link = e.target.closest('a[href*="://google.com"], a[data-copy-email]');
-    if (!link) return;
-    const email = 'illiabortniichuk@gmail.com';
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(email).catch(function() {});
-    }
-    let toast = document.getElementById('email-copy-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'email-copy-toast';
-      toast.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:99999;background:rgba(15,23,42,0.96);color:#fff;border:1px solid rgba(59,130,246,0.6);padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,0.5);backdrop-filter:blur(10px);transition:opacity 0.25s ease;';
-      document.body.appendChild(toast);
-    }
-    toast.innerHTML = '✅ <b>' + email + '</b> kopiert & Gmail geöffnet';
-    toast.style.opacity = '1';
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(function() { toast.style.opacity = '0'; }, 4500);
-  });
-</script>
+
 
 <script>
   (function() {
@@ -462,6 +442,7 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
 
 
 
