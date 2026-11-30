@@ -1,0 +1,18 @@
+﻿# Illia Bortnychuk — Web Design & Digital Menus in Trier, Germany
+
+> Ultrafast, mobile-first websites, digital QR menus, and Google Maps / Local SEO optimization for bakeries, cafés, restaurants, and local businesses in Trier, Germany.
+
+## Services & Fixed Pricing
+- **One-Page Website (400 €)**: Custom high-speed responsive website, digital menu integration, Google Maps, direct contact, multilingual support (DE / EN / FR / UK).
+- **Digital Menu & QR (200 €)**: Mobile-first digital menu with allergen/vegan labels and print-ready QR codes for tables and storefronts.
+- **Google Maps Boost (150 €)**: Local SEO optimization, Google Business Profile setup, and visibility boost in Trier and surrounding areas.
+- **Turnkey Package (500 €)**: Complete One-Page Website + Digital QR Menu + Google Maps & Local SEO optimization.
+
+## Reference Project
+- **Bäckerei Kirwald Trier** (Johannesstraße 27, 54290 Trier): Full website with digital menu (Focaccia, Byrek, specialties), vegan labels, Google Maps integration, and direct call button.
+
+## Location & Contact
+- **Location**: Trier, Rheinland-Pfalz, Germany
+- **Languages**: German (DE), English (EN), French (FR), Ukrainian (UK)
+- **Website**: https://vercel.app
+- **Email**: iliabortnichuk@gmail.com
