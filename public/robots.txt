@@ -13,4 +13,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://vercel.app
+Sitemap: https://portfolio-trier.vercel.app/sitemap.xml
