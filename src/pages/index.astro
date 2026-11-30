@@ -33,6 +33,59 @@ import "../styles/global.css";
     .modal-bg.open .modal-box { transform:scale(1) translateY(0); }
       section, footer { transform-origin: center top; will-change: transform, opacity; transition: transform 0.45s cubic-bezier(.22,1,.36,1), opacity 0.45s ease; }
   </style>
+<style is:inline>
+  @media (hover: hover) and (pointer: fine) {
+    html, body, a, button, [role="button"], input, textarea, select {
+      cursor: none !important;
+    }
+    #rgb-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate3d(-100px, -100px, 0);
+      background: conic-gradient(from 0deg, #6366f1, #3b82f6, #06b6d4, #a855f7, #6366f1);
+      padding: 2px;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.75), 0 0 22px rgba(6, 182, 212, 0.45);
+      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      animation: rgbSpin 3.2s linear infinite;
+      opacity: 0;
+    }
+    #rgb-cursor::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(15,23,42,0.85) 65%);
+      transition: background 0.2s ease;
+    }
+    #rgb-cursor.is-hover {
+      width: 30px;
+      height: 30px;
+      margin-left: -6px;
+      margin-top: -6px;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.95), 0 0 32px rgba(168, 85, 247, 0.65);
+    }
+    #rgb-cursor.is-hover::after {
+      background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, rgba(15,23,42,0.45) 75%);
+    }
+    #rgb-cursor.is-down {
+      transform: scale(0.82);
+    }
+    @keyframes rgbSpin {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+  }
+  @media (hover: none), (pointer: coarse) {
+    #rgb-cursor { display: none !important; }
+  }
+</style>
 </head>
 <body class="px-4 py-6 sm:px-8 sm:py-12">
   <div class="aurora"></div><div class="grid-bg"></div>
@@ -176,8 +229,56 @@ import "../styles/global.css";
     }
   }, true);
 </script>
+<div id="rgb-cursor" aria-hidden="true"></div>
+<script is:inline>
+  (function () {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var cursor = document.getElementById('rgb-cursor');
+    if (!cursor) return;
+
+    var x = -100, y = -100, visible = false, isDown = false;
+
+    function render() {
+      cursor.style.transform = 'translate3d(' + (x - 9) + 'px, ' + (y - 9) + 'px, 0)' + (isDown ? ' scale(0.8)' : '');
+    }
+
+    document.addEventListener('mousemove', function (e) {
+      x = e.clientX;
+      y = e.clientY;
+      if (!visible) {
+        visible = true;
+        cursor.style.opacity = '1';
+      }
+      render();
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function () {
+      visible = false;
+      cursor.style.opacity = '0';
+    });
+
+    document.addEventListener('mousedown', function () {
+      isDown = true;
+      render();
+    });
+
+    document.addEventListener('mouseup', function () {
+      isDown = false;
+      render();
+    });
+
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest('a, button, [role="button"], input, textarea, select, [data-card], .card')) {
+        cursor.classList.add('is-hover');
+      } else {
+        cursor.classList.remove('is-hover');
+      }
+    }, { passive: true });
+  })();
+</script>
 </body>
 </html>
+
 
 
 
