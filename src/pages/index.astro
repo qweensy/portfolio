@@ -314,8 +314,8 @@ import "../styles/global.css";
       </div>
       <p class="mt-6 text-xs text-zinc-500">© 2026 Illia Bortnychuk • Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
     <div class="legal-footer-links" style="margin-top: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 0.9rem;">
-  <a href="/impressum" style="color: #94a3b8; text-decoration: underline;">Impressum</a>
-  <a href="/datenschutz" style="color: #94a3b8; text-decoration: underline;">Datenschutzerklärung</a>
+  <a id="footer-link-impressum" href="/impressum" style="color: #94a3b8; text-decoration: underline;">Impressum</a>
+  <a id="footer-link-datenschutz" href="/datenschutz" style="color: #94a3b8; text-decoration: underline;">Datenschutzerklärung</a>
 </div>
 </footer>
   </div>
@@ -625,8 +625,49 @@ import "../styles/global.css";
     });
   })();
 </script>
+<script id="legal-lang-sync">
+  (function () {
+    var labels = {
+      de: { imp: 'Impressum', dat: 'Datenschutzerklärung' },
+      en: { imp: 'Legal Notice (Impressum)', dat: 'Privacy Policy' },
+      fr: { imp: 'Mentions légales (Impressum)', dat: 'Politique de confidentialité' },
+      uk: { imp: 'Правова інформація (Impressum)', dat: 'Політика конфіденційності' },
+      ru: { imp: 'Правовая информация (Impressum)', dat: 'Политика конфиденциальности' }
+    };
+    function getLang() {
+      var h = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
+      var a = document.querySelector('[data-lang].active, .lang-btn.active, button[aria-pressed="true"]');
+      if (a) {
+        var t = (a.getAttribute('data-lang') || a.textContent || '').trim().toLowerCase().slice(0, 2);
+        if (labels[t]) return t;
+      }
+      if (labels[h]) return h;
+      var s = (localStorage.getItem('preferredLang') || '').toLowerCase().slice(0, 2);
+      return labels[s] ? s : 'de';
+    }
+    function sync(lang) {
+      var l = labels[lang] ? lang : 'de';
+      localStorage.setItem('preferredLang', l);
+      var i = document.getElementById('footer-link-impressum');
+      var d = document.getElementById('footer-link-datenschutz');
+      if (i) { i.textContent = labels[l].imp; i.href = '/impressum?lang=' + l; }
+      if (d) { d.textContent = labels[l].dat; d.href = '/datenschutz?lang=' + l; }
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      sync(getLang());
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('button, a, [data-lang]');
+        if (!el) return;
+        var c = (el.getAttribute('data-lang') || el.textContent || '').trim().toLowerCase();
+        if (labels[c]) setTimeout(function () { sync(c); }, 30);
+      });
+      new MutationObserver(function () { sync(getLang()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    });
+  })();
+</script>
 </body>
 </html>
+
 
 
 

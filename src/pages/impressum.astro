@@ -1,5 +1,4 @@
 ﻿---
-// Impressum nach § 5 DDG (Deutschland)
 ---
 <!DOCTYPE html>
 <html lang="de">
@@ -7,79 +6,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
-  <title>Impressum — Web Studio Trier</title>
+  <title>Impressum — Illia Bortnychuk</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0b0d12;
-      color: #e5e7eb;
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.7;
-      padding: 48px 20px;
-    }
-    .container { max-width: 760px; margin: 0 auto; }
-    a.back {
-      display: inline-block;
-      margin-bottom: 28px;
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    h1 { font-size: 2rem; margin-bottom: 24px; color: #fff; }
-    h2 { font-size: 1.2rem; margin: 24px 0 8px; color: #38bdf8; }
-    p { margin-bottom: 12px; color: #cbd5e1; }
-    .note {
-      margin-top: 32px;
-      padding: 14px 18px;
-      border-radius: 10px;
-      background: #161b26;
-      border: 1px solid #263042;
-      font-size: 0.9rem;
-      color: #94a3b8;
-    }
+    body { background: #06080d; color: #e5e7eb; font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; padding: 40px 20px; }
+    .box { max-width: 760px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    a.back { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .langs { display: flex; gap: 6px; }
+    .langs button { background: #111827; border: 1px solid #1f2937; color: #9ca3af; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+    .langs button.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    h1 { font-size: 1.9rem; margin-bottom: 20px; color: #fff; }
+    h2 { font-size: 1.1rem; margin: 22px 0 6px; color: #38bdf8; }
+    p { margin-bottom: 10px; color: #cbd5e1; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="/" class="back">← Zurück zur Startseite</a>
-    <h1>Impressum</h1>
-
-    <h2>Angaben gemäß § 5 DDG</h2>
-    <p>
-      <strong>[Vorname Nachname]</strong><br />
-      Webdesign &amp; Webentwicklung<br />
-      [Straße und Hausnummer]<br />
-      54290 Trier<br />
-      Deutschland
-    </p>
-
-    <h2>Kontakt</h2>
-    <p>
-      E-Mail: <a href="mailto:[deine-email@domain.de]" style="color:#38bdf8;">[deine-email@domain.de]</a><br />
-      Telefon: [Deine Telefonnummer, optional]
-    </p>
-
-    <h2>Umsatzsteuer</h2>
-    <p>
-      Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerstatus).
-    </p>
-
-    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-    <p>
-      [Vorname Nachname]<br />
-      [Straße und Hausnummer], 54290 Trier
-    </p>
-
-    <h2>EU-Streitschlichtung</h2>
-    <p>
-      Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
-      <a href="https://europa.eu" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">https://europa.eu</a>.
-      Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
-    </p>
-
-    <div class="note">
-      Hinweis: Bitte ersetzen Sie die Platzhalter in eckigen Klammern ([...]) vor der Veröffentlichung durch Ihre echten Kontaktdaten.
+  <div class="box">
+    <div class="top">
+      <a href="/" id="back" class="back">← Zurück</a>
+      <div class="langs">
+        <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="uk">UK</button><button data-l="ru">RU</button>
+      </div>
     </div>
+    <div id="out"></div>
   </div>
+  <script>
+    var t = {
+      de: { b: "← Zurück zur Startseite", h: "<h1>Impressum</h1><h2>Angaben gemäß § 5 DDG</h2><p><strong>Illia Bortnychuk</strong><br>Webdesign &amp; Webentwicklung<br>[Straße und Hausnummer]<br>54290 Trier, Deutschland</p><h2>Kontakt</h2><p>E-Mail: [deine-email@domain.de]</p><h2>Umsatzsteuer</h2><p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerstatus).</p>" },
+      en: { b: "← Back to Home", h: "<h1>Legal Notice (Impressum)</h1><h2>Information pursuant to § 5 DDG</h2><p><strong>Illia Bortnychuk</strong><br>Web Design &amp; Web Development<br>[Street and House Number]<br>54290 Trier, Germany</p><h2>Contact</h2><p>Email: [deine-email@domain.de]</p><h2>VAT</h2><p>Pursuant to § 19 UStG (Small Business Regulation), no VAT is charged.</p>" },
+      fr: { b: "← Retour à l'accueil", h: "<h1>Mentions légales (Impressum)</h1><h2>Informations selon § 5 DDG</h2><p><strong>Illia Bortnychuk</strong><br>Webdesign &amp; Développement Web<br>[Rue et numéro]<br>54290 Trier, Allemagne</p><h2>Contact</h2><p>E-mail : [deine-email@domain.de]</p><h2>TVA</h2><p>Conformément au § 19 UStG, aucune TVA n'est facturée.</p>" },
+      uk: { b: "← Назад на головну", h: "<h1>Правова інформація (Impressum)</h1><h2>Відомості згідно з § 5 DDG</h2><p><strong>Illia Bortnychuk</strong><br>Вебдизайн та веброзробка<br>[Вулиця та номер будинку]<br>54290 Трір (Trier), Німеччина</p><h2>Контакти</h2><p>E-mail: [deine-email@domain.de]</p><h2>ПДВ</h2><p>Відповідно до § 19 UStG ПДВ не стягується.</p>" },
+      ru: { b: "← Назад на главную", h: "<h1>Правовая информация (Impressum)</h1><h2>Сведения согласно § 5 DDG</h2><p><strong>Illia Bortnychuk</strong><br>Веб-дизайн и веб-разработка<br>[Улица и номер дома]<br>54290 Трир (Trier), Германия</p><h2>Контакты</h2><p>E-mail: [deine-email@domain.de]</p><h2>НДС</h2><p>Согласно § 19 UStG НДС не взимается.</p>" }
+    };
+    function show(l) {
+      if (!t[l]) l = 'de';
+      localStorage.setItem('preferredLang', l);
+      document.getElementById('back').textContent = t[l].b;
+      document.getElementById('out').innerHTML = t[l].h;
+      document.querySelectorAll('.langs button').forEach(function (x) { x.classList.toggle('active', x.dataset.l === l); });
+    }
+    var p = new URLSearchParams(location.search);
+    show((p.get('lang') || localStorage.getItem('preferredLang') || 'de').toLowerCase());
+    document.querySelectorAll('.langs button').forEach(function (x) { x.onclick = function () { show(x.dataset.l); }; });
+  </script>
 </body>
 </html>

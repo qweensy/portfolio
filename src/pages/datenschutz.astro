@@ -1,5 +1,4 @@
 ﻿---
-// Datenschutzerklärung nach DSGVO
 ---
 <!DOCTYPE html>
 <html lang="de">
@@ -7,60 +6,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
-  <title>Datenschutzerklärung — Web Studio Trier</title>
+  <title>Datenschutzerklärung — Illia Bortnychuk</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0b0d12;
-      color: #e5e7eb;
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.7;
-      padding: 48px 20px;
-    }
-    .container { max-width: 760px; margin: 0 auto; }
-    a.back {
-      display: inline-block;
-      margin-bottom: 28px;
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    h1 { font-size: 2rem; margin-bottom: 24px; color: #fff; }
-    h2 { font-size: 1.2rem; margin: 24px 0 8px; color: #38bdf8; }
-    p { margin-bottom: 12px; color: #cbd5e1; }
+    body { background: #06080d; color: #e5e7eb; font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; padding: 40px 20px; }
+    .box { max-width: 760px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    a.back { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    .langs { display: flex; gap: 6px; }
+    .langs button { background: #111827; border: 1px solid #1f2937; color: #9ca3af; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
+    .langs button.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    h1 { font-size: 1.9rem; margin-bottom: 20px; color: #fff; }
+    h2 { font-size: 1.1rem; margin: 22px 0 6px; color: #38bdf8; }
+    p { margin-bottom: 10px; color: #cbd5e1; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="/" class="back">← Zurück zur Startseite</a>
-    <h1>Datenschutzerklärung</h1>
-
-    <h2>1. Datenschutz auf einen Blick</h2>
-    <p>
-      Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TDDDG).
-    </p>
-
-    <h2>2. Verantwortliche Stelle</h2>
-    <p>
-      [Vorname Nachname]<br />
-      [Straße und Hausnummer], 54290 Trier<br />
-      E-Mail: [deine-email@domain.de]
-    </p>
-
-    <h2>3. Hosting (Vercel)</h2>
-    <p>
-      Diese Website wird bei Vercel Inc. gehostet. Beim Aufruf der Website erfasst der Server automatisch technisch notwendige Daten (IP-Adresse, Browsertyp, Uhrzeit des Zugriffs), um einen sicheren Betrieb zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).
-    </p>
-
-    <h2>4. Kontaktaufnahme per E-Mail oder Formular</h2>
-    <p>
-      Wenn Sie per E-Mail Kontakt mit uns aufnehmen, werden Ihre angegebenen Daten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert (Art. 6 Abs. 1 lit. b DSGVO). Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
-    </p>
-
-    <h2>5. Ihre Rechte</h2>
-    <p>
-      Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu.
-    </p>
+  <div class="box">
+    <div class="top">
+      <a href="/" id="back" class="back">← Zurück</a>
+      <div class="langs">
+        <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="uk">UK</button><button data-l="ru">RU</button>
+      </div>
+    </div>
+    <div id="out"></div>
   </div>
+  <script>
+    var t = {
+      de: { b: "← Zurück zur Startseite", h: "<h1>Datenschutzerklärung</h1><h2>1. Datenschutz</h2><p>Wir verarbeiten Ihre Daten ausschließlich gemäß DSGVO und TDDDG.</p><h2>2. Verantwortlicher</h2><p>Illia Bortnychuk, [Straße und Hausnummer], 54290 Trier<br>E-Mail: [deine-email@domain.de]</p><h2>3. Hosting &amp; Kontakt</h2><p>Hosting über Vercel Inc. Bei Kontaktaufnahme per E-Mail werden Ihre Angaben nur zur Bearbeitung Ihrer Anfrage verwendet (Art. 6 Abs. 1 lit. b DSGVO).</p>" },
+      en: { b: "← Back to Home", h: "<h1>Privacy Policy</h1><h2>1. Data Protection</h2><p>We process your personal data strictly in accordance with GDPR.</p><h2>2. Data Controller</h2><p>Illia Bortnychuk, [Street and House Number], 54290 Trier, Germany<br>Email: [deine-email@domain.de]</p><h2>3. Hosting &amp; Contact</h2><p>Hosted on Vercel Inc. Data sent via email is used solely to reply to your inquiry (Art. 6(1)(b) GDPR).</p>" },
+      fr: { b: "← Retour à l'accueil", h: "<h1>Politique de confidentialité</h1><h2>1. Protection des données</h2><p>Nous traitons vos données conformément au RGPD.</p><h2>2. Responsable</h2><p>Illia Bortnychuk, [Rue et numéro], 54290 Trier, Allemagne<br>E-mail : [deine-email@domain.de]</p><h2>3. Hébergement &amp; Contact</h2><p>Hébergé par Vercel Inc. Vos données envoyées par e-mail servent uniquement à répondre à votre demande (art. 6 RGPD).</p>" },
+      uk: { b: "← Назад на головну", h: "<h1>Політика конфіденційності</h1><h2>1. Захист даних</h2><p>Ми обробляємо ваші персональні дані відповідно до регламенту ЄС (GDPR).</p><h2>2. Відповідальна особа</h2><p>Illia Bortnychuk, [Вулиця та номер будинку], 54290 Трір, Німеччина<br>E-mail: [deine-email@domain.de]</p><h2>3. Хостинг та контакти</h2><p>Сайт розміщено на Vercel Inc. Дані з ваших листів використовуються лише для відповіді на запит (ст. 6 GDPR).</p>" },
+      ru: { b: "← Назад на главную", h: "<h1>Политика конфиденциальности</h1><h2>1. Защита данных</h2><p>Мы обрабатываем ваши персональные данные в соответствии с регламентом ЕС (GDPR).</p><h2>2. Ответственное лицо</h2><p>Illia Bortnychuk, [Улица и номер дома], 54290 Трир, Германия<br>E-mail: [deine-email@domain.de]</p><h2>3. Хостинг и контакты</h2><p>Сайт размещён на Vercel Inc. Данные из ваших писем используются исключительно для ответа на запрос (ст. 6 GDPR).</p>" }
+    };
+    function show(l) {
+      if (!t[l]) l = 'de';
+      localStorage.setItem('preferredLang', l);
+      document.getElementById('back').textContent = t[l].b;
+      document.getElementById('out').innerHTML = t[l].h;
+      document.querySelectorAll('.langs button').forEach(function (x) { x.classList.toggle('active', x.dataset.l === l); });
+    }
+    var p = new URLSearchParams(location.search);
+    show((p.get('lang') || localStorage.getItem('preferredLang') || 'de').toLowerCase());
+    document.querySelectorAll('.langs button').forEach(function (x) { x.onclick = function () { show(x.dataset.l); }; });
+  </script>
 </body>
 </html>
