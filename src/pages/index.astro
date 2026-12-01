@@ -249,6 +249,19 @@ import "../styles/global.css";
     aspect-ratio: auto !important;
   }
 </style>
+<style id="smooth-lang-morph">
+  .text-morph {
+    transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: opacity, transform, filter;
+  }
+  .text-morph.switching {
+    opacity: 0 !important;
+    transform: translateY(-4px) !important;
+    filter: blur(4px) !important;
+  }
+</style>
 </head>
 <body class="px-4 py-6 sm:px-8 sm:py-12">
   <div class="aurora"></div><div class="grid-bg"></div>
@@ -352,7 +365,7 @@ import "../styles/global.css";
       ru:{role:"Web Studio • Открыт для новых проектов",nav_prices:"Цены",nav_contact:"Контакты",badge:"⚡ Запуск за 48 ч • Фиксированная цена",h1:"Современные сайты и цифровые меню, которые приводят клиентов.",sub:"Я разрабатываю сверхбыстрые сайты для пекарен, кафе и бизнеса – понятные, мультиязычные и без переплат большим агентствам.",cta:"Обсудить сайт",see_demo:"Смотреть пример ↓",proj_h:"01 • Актуальный проект",click_open:"Нажмите, чтобы открыть ↗",p1:"Полноценный сайт с цифровым меню (фокачча, бурек, блюда), отметками веганских позиций (V), Google Картами и кнопкой звонка.",srv_h:"02 • Услуги и фиксированные цены",cnt_h:"03 • Контакты",fsub:"Веб-дизайн и цифровые решения • Ответ в течение 2 часов",s1:"Одностраничный сайт",s1d:"Цифровое меню, Google Карты, контакты и перевод на языки",s2:"Цифровое меню и QR",s2d:"Для столиков и витрин с готовым к печати QR-кодом",s3:"Google Maps Boost",s3d:"Оптимизация видимости в Google и локальном поиске",s4:"Пакет «Под ключ»",s4d:"Сайт + собственный домен + SSL + полная настройка",order:"Заказать →",close:"Закрыть",details:{s1:{price:"200 €",body:"Индивидуальный, сверхбыстрый сайт, созданный специально под смартфоны — ведь более 85 % ваших клиентов заходят с телефона. Посетители сразу видят меню или услуги, часы работы, маршрут в Google Картах, звонок в одно касание и полную мультиязычность (DE/EN/FR/UK). Идеально для локального бизнеса в Трире, который хочет выглядеть современно без дорогих агентств."},s2:{price:"150 €",body:"Больше никаких устаревших бумажных меню и трат на перепечатку при каждом изменении цен: гости просто сканируют QR-код на столике или витрине и мгновенно открывают современное меню с отметками веганских позиций (V), аллергенами и актуальными ценами. Идеально для кафе, пекарен и ресторанов — макеты QR-табличек для печати уже включены."},s3:{price:"100 €",body:"Более 80 % локальных клиентов сначала ищут заведение в Google Картах. Я профессионально настрою и оптимизирую ваш профиль Google Business под Трир и регион: точные категории, поисковые запросы, часы работы и локальная видимость. Идеально для кафе, пекарен, салонов и сервисов, которым нужен стабильный поток клиентов без затрат на рекламу."},s4:{price:"500 €",body:"Полный пакет «под ключ» для уверенного цифрового старта в Трире: вы получаете готовый сайт, встроенное цифровое QR-меню, собственный домен .de, SSL-защиту, а также индексацию в Google и локальное SEO. Идеально для открытия или обновления бизнеса — всё настроено за 48 часов без ежемесячной абонплаты."}}}
     };
     var cur="de",btns=document.querySelectorAll(".lbtn"),act=btns.item(0);
-    btns.forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l"),t=d[l];if(!t||b===act)return;fly(act,b);act.classList.remove("active","text-white");act.classList.add("text-zinc-400");b.classList.add("active","text-white");b.classList.remove("text-zinc-400");act=b;cur=l;document.documentElement.lang=l;var ms=document.querySelectorAll(".text-morph");ms.forEach(function(el){el.classList.add("switching")});setTimeout(function(){document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(t[k])e.textContent=t[k]});ms.forEach(function(el){el.classList.remove("switching")})},220)})});
+    btns.forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l"),t=d[l];if(!t||b===act)return;fly(act,b);act.classList.remove("active","text-white");act.classList.add("text-zinc-400");b.classList.add("active","text-white");b.classList.remove("text-zinc-400");act=b;cur=l;document.documentElement.lang=l;var ms=document.querySelectorAll(".text-morph");ms.forEach(function(el){el.classList.add("switching")});setTimeout(function(){document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(t[k])e.textContent=t[k]});ms.forEach(function(el){el.classList.remove("switching")})},340)})});
     var pm=document.getElementById("photo-modal");
     document.getElementById("open-photo").addEventListener("click",function(){pm.classList.add("open")});
     document.getElementById("close-photo").addEventListener("click",function(){pm.classList.remove("open")});
@@ -667,6 +680,7 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
 
 
 
