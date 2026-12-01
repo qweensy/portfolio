@@ -227,6 +227,28 @@ import "../styles/global.css";
     }
   }
 </style>
+<style id="uncrop-profile-photo">
+  .hero img,
+  .hero-photo img,
+  .profile-photo img,
+  header + section img,
+  main section:first-of-type img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+  .hero-photo,
+  .profile-photo,
+  .photo-wrap,
+  .avatar-wrap {
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+</style>
 </head>
 <body class="px-4 py-6 sm:px-8 sm:py-12">
   <div class="aurora"></div><div class="grid-bg"></div>
@@ -261,7 +283,7 @@ import "../styles/global.css";
         </div>
       </div>
       <button id="open-photo" type="button" class="bento group relative w-48 shrink-0 cursor-zoom-in rounded-2xl p-1 text-left sm:w-56">
-        <img src="/illia-hero.jpg?v=2" alt="Illia Bortnychuk" class="relative aspect-[3/4] w-full rounded-xl object-cover object-[35%_20%] transition duration-500 group-hover:scale-[1.03]" />
+        <img src="/photo.jpg?v=3" alt="Illia Bortnychuk" class="relative aspect-[3/4] w-full rounded-xl object-cover object-[35%_20%] transition duration-500 group-hover:scale-[1.03]" />
       </button>
     </section>
     <section id="proj" class="border-t border-white/10 py-10">
@@ -300,7 +322,7 @@ import "../styles/global.css";
   <div id="photo-modal" class="modal-bg">
     <div class="modal-box relative max-w-md rounded-3xl border border-white/15 bg-[#0c0c12] p-3 shadow-2xl">
       <button id="close-photo" type="button" class="absolute top-5 right-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-sm text-white hover:bg-blue-600">✕</button>
-      <img src="/illia-hero.jpg?v=2" alt="Illia Bortnychuk" class="max-h-[78vh] w-full rounded-2xl object-cover" />
+      <img src="/photo.jpg?v=3" alt="Illia Bortnychuk" class="max-h-[78vh] w-full rounded-2xl object-cover" />
       <div class="px-2 pt-3 pb-1 text-center text-xs text-zinc-400">Illia Bortnychuk • Web Designer & Developer (Trier)</div>
     </div>
   </div>
@@ -605,6 +627,7 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
 
 
 
