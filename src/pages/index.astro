@@ -760,8 +760,19 @@ import "../styles/global.css";
     }, 350);
   }, { passive: true });
 </script>
+<script id="ios-mailto-direct">
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      e.preventDefault();
+      window.location.href = 'mailto:iliabortnichuk@gmail.com';
+    }
+  });
+</script>
 </body>
 </html>
+
 
 
 
