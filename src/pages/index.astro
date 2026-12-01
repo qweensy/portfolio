@@ -158,6 +158,70 @@ import "../styles/global.css";
       });
     }
   </script>
+
+<style>
+  html {
+    scroll-behavior: smooth !important;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      background: #060913 !important;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 10% 25%, rgba(56, 189, 248, 0.35) 0%, transparent 40%),
+        radial-gradient(circle at 90% 30%, rgba(99, 102, 241, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 15% 80%, rgba(37, 99, 235, 0.25) 0%, transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+    }
+
+    body {
+      position: relative;
+      max-width: 1040px !important;
+      margin: 32px auto !important;
+      background: #0a0d14 !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      border-radius: 24px !important;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.9),
+        0 0 45px rgba(56, 189, 248, 0.12) !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 1. Всегда плавный скролл по любым якорным кнопкам (#contact, #prices и т.д.)
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var id = this.getAttribute('href');
+        if (!id || id === '#') return;
+        var target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.replaceState(null, '', id);
+        }
+      });
+    });
+
+    // 2. Убираем резкий прыжок вниз при обновлении страницы, если в URL застрял #хэш
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  });
+</script>
 </head>
 <body class="px-4 py-6 sm:px-8 sm:py-12">
   <div class="aurora"></div><div class="grid-bg"></div>
@@ -536,6 +600,9 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
+
+
 
 
 
