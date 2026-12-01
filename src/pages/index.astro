@@ -250,35 +250,17 @@ import "../styles/global.css";
   }
 </style>
 
+
 <style id="mist-lang-morph">
   .text-morph {
-    position: relative;
-    transition: opacity 0.26s ease,
-                filter 0.26s ease,
-                transform 0.26s ease,
-                letter-spacing 0.26s ease !important;
-    will-change: opacity, filter, transform;
-  }
-  .text-morph::after {
-    content: "";
-    position: absolute;
-    inset: -10px -18px;
-    pointer-events: none;
-    opacity: 0;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(186, 230, 253, 0.22) 0%, rgba(148, 163, 184, 0.10) 45%, transparent 75%);
-    filter: blur(12px);
-    transform: scale(0.82);
-    transition: opacity 0.26s ease, transform 0.28s ease;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   .text-morph.switching {
-    opacity: 0.08 !important;
-    filter: blur(8px) brightness(1.35) !important;
-    transform: translateY(-2px) scale(1.015) !important;
-  }
-  .text-morph.switching::after {
-    opacity: 1 !important;
-    transform: scale(1.18) !important;
+    opacity: 0 !important;
+    filter: blur(7px) !important;
+    transform: translateY(-3px) scale(1.01) !important;
   }
 </style>
 </head>
@@ -384,7 +366,7 @@ import "../styles/global.css";
       ru:{role:"Web Studio • Открыт для новых проектов",nav_prices:"Цены",nav_contact:"Контакты",badge:"⚡ Запуск за 48 ч • Фиксированная цена",h1:"Современные сайты и цифровые меню, которые приводят клиентов.",sub:"Я разрабатываю сверхбыстрые сайты для пекарен, кафе и бизнеса – понятные, мультиязычные и без переплат большим агентствам.",cta:"Обсудить сайт",see_demo:"Смотреть пример ↓",proj_h:"01 • Актуальный проект",click_open:"Нажмите, чтобы открыть ↗",p1:"Полноценный сайт с цифровым меню (фокачча, бурек, блюда), отметками веганских позиций (V), Google Картами и кнопкой звонка.",srv_h:"02 • Услуги и фиксированные цены",cnt_h:"03 • Контакты",fsub:"Веб-дизайн и цифровые решения • Ответ в течение 2 часов",s1:"Одностраничный сайт",s1d:"Цифровое меню, Google Карты, контакты и перевод на языки",s2:"Цифровое меню и QR",s2d:"Для столиков и витрин с готовым к печати QR-кодом",s3:"Google Maps Boost",s3d:"Оптимизация видимости в Google и локальном поиске",s4:"Пакет «Под ключ»",s4d:"Сайт + собственный домен + SSL + полная настройка",order:"Заказать →",close:"Закрыть",details:{s1:{price:"200 €",body:"Индивидуальный, сверхбыстрый сайт, созданный специально под смартфоны — ведь более 85 % ваших клиентов заходят с телефона. Посетители сразу видят меню или услуги, часы работы, маршрут в Google Картах, звонок в одно касание и полную мультиязычность (DE/EN/FR/UK). Идеально для локального бизнеса в Трире, который хочет выглядеть современно без дорогих агентств."},s2:{price:"150 €",body:"Больше никаких устаревших бумажных меню и трат на перепечатку при каждом изменении цен: гости просто сканируют QR-код на столике или витрине и мгновенно открывают современное меню с отметками веганских позиций (V), аллергенами и актуальными ценами. Идеально для кафе, пекарен и ресторанов — макеты QR-табличек для печати уже включены."},s3:{price:"100 €",body:"Более 80 % локальных клиентов сначала ищут заведение в Google Картах. Я профессионально настрою и оптимизирую ваш профиль Google Business под Трир и регион: точные категории, поисковые запросы, часы работы и локальная видимость. Идеально для кафе, пекарен, салонов и сервисов, которым нужен стабильный поток клиентов без затрат на рекламу."},s4:{price:"500 €",body:"Полный пакет «под ключ» для уверенного цифрового старта в Трире: вы получаете готовый сайт, встроенное цифровое QR-меню, собственный домен .de, SSL-защиту, а также индексацию в Google и локальное SEO. Идеально для открытия или обновления бизнеса — всё настроено за 48 часов без ежемесячной абонплаты."}}}
     };
     var cur="de",btns=document.querySelectorAll(".lbtn"),act=btns.item(0);
-    btns.forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l"),t=d[l];if(!t||b===act)return;fly(act,b);act.classList.remove("active","text-white");act.classList.add("text-zinc-400");b.classList.add("active","text-white");b.classList.remove("text-zinc-400");act=b;cur=l;document.documentElement.lang=l;var ms=document.querySelectorAll(".text-morph");ms.forEach(function(el){el.classList.add("switching")});setTimeout(function(){document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(t[k])e.textContent=t[k]});ms.forEach(function(el){el.classList.remove("switching")})},260)})});
+    btns.forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l"),t=d[l];if(!t||b===act)return;fly(act,b);act.classList.remove("active","text-white");act.classList.add("text-zinc-400");b.classList.add("active","text-white");b.classList.remove("text-zinc-400");act=b;cur=l;document.documentElement.lang=l;var ms=document.querySelectorAll(".text-morph");ms.forEach(function(el){el.classList.add("switching")});setTimeout(function(){document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(t[k])e.textContent=t[k]});ms.forEach(function(el){el.classList.remove("switching")})},450)})});
     var pm=document.getElementById("photo-modal");
     document.getElementById("open-photo").addEventListener("click",function(){pm.classList.add("open")});
     document.getElementById("close-photo").addEventListener("click",function(){pm.classList.remove("open")});
@@ -697,8 +679,74 @@ import "../styles/global.css";
     });
   })();
 </script>
+<script id="lang-mist-particles">
+(function () {
+  var cvs = document.createElement('canvas');
+  cvs.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+  document.body.appendChild(cvs);
+  var ctx = cvs.getContext('2d');
+  var W = 0, H = 0, pts = [], running = false;
+  var palette = ['rgba(56,189,248,', 'rgba(129,140,248,', 'rgba(226,232,240,', 'rgba(147,197,253,'];
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cvs.width = W * dpr; cvs.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function spawnFromElements() {
+    var els = document.querySelectorAll('.text-morph');
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > H) return;
+      var count = Math.min(75, Math.max(14, Math.floor((r.width * r.height) / 380)));
+      for (var i = 0; i < count; i++) {
+        pts.push({
+          x: r.left + Math.random() * r.width,
+          y: r.top + Math.random() * r.height,
+          vx: (Math.random() - 0.35) * 1.9,
+          vy: -0.35 - Math.random() * 1.35,
+          size: 1.1 + Math.random() * 2.2,
+          alpha: 0.75 + Math.random() * 0.25,
+          decay: 0.014 + Math.random() * 0.012,
+          col: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    });
+  }
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = pts.length - 1; i >= 0; i--) {
+      var p = pts[i];
+      p.x += p.vx + Math.sin(p.y * 0.04) * 0.35;
+      p.y += p.vy;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0) { pts.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.fillStyle = p.col + p.alpha.toFixed(2) + ')';
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (pts.length > 0) requestAnimationFrame(loop);
+    else running = false;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.lbtn')) {
+      spawnFromElements();
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }
+  });
+})();
+</script>
 </body>
 </html>
+
+
+
 
 
 
