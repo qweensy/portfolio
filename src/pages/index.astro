@@ -730,7 +730,7 @@ import "../styles/global.css";
     }
     if (line) octx.fillText(line, 2, y);
     var img = octx.getImageData(0, 0, w, h).data;
-    var step = W < 768 ? 3 : 2;
+    var step = W < 768 ? 2 : 1.5;
     for (var py = 0; py < h; py += step) {
       for (var px = 0; px < w; px += step) {
         if (img[(py * w + px) * 4 + 3] > 90 && dust.length < 5500) {
@@ -745,7 +745,7 @@ import "../styles/global.css";
             tx: tx, ty: ty,
             vx: Math.cos(ang) * (0.35 + Math.random() * 0.55),
             vy: Math.sin(ang) * (0.35 + Math.random() * 0.55) - 0.15,
-            s: Math.random() < 0.7 ? 1.1 : 1.6,
+            s: Math.random() < 0.75 ? 0.65 : 1.0,
             life: 0, maxLife: mode === 'in' ? 56 : 28,
             col: 'rgba(' + g + ',' + (g + 2) + ',' + (g + 6) + ','
           });
@@ -793,6 +793,7 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
 
 
 
