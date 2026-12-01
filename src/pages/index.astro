@@ -252,16 +252,22 @@ import "../styles/global.css";
 
 
 
+
+
 <style id="mist-lang-morph">
   .text-morph {
-    transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: opacity, filter, transform;
   }
   .text-morph.switching {
+    transition: opacity 0.44s ease-out,
+                filter 0.44s ease-out,
+                transform 0.44s ease-out !important;
     opacity: 0 !important;
-    filter: blur(8px) !important;
-    transform: scale(0.992) !important;
+    filter: blur(11px) !important;
+    transform: scale(0.988) !important;
   }
 </style>
 </head>
@@ -683,12 +689,15 @@ import "../styles/global.css";
 
 
 
+
 <script id="lang-mist-particles">
 (function () {
   var cvs = document.createElement('canvas');
   cvs.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
   document.body.appendChild(cvs);
   var ctx = cvs.getContext('2d');
+  var off = document.createElement('canvas');
+  var octx = off.getContext('2d', { willReadFrequently: true });
   var W = 0, H = 0, dust = [], running = false;
 
   function resize() {
@@ -700,36 +709,57 @@ import "../styles/global.css";
   resize();
   window.addEventListener('resize', resize);
 
-  function spawnPhase(mode) {
-    var isMobile = W < 768;
-    var maxTotal = isMobile ? 2200 : 4500;
-    document.querySelectorAll('.text-morph').forEach(function (el) {
-      if (dust.length >= maxTotal) return;
-      var r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > H) return;
-      var count = Math.min(850, Math.max(110, Math.floor((r.width * r.height) / 28)));
-      for (var i = 0; i < count; i++) {
-        if (dust.length >= maxTotal) break;
-        var g = 188 + Math.floor(Math.random() * 62);
-        var tx = r.left + Math.random() * r.width;
-        var ty = r.top + Math.random() * r.height;
-        var spread = 14 + Math.random() * 18;
-        var ang = Math.random() * Math.PI * 2;
-        dust.push({
-          mode: mode,
-          x: mode === 'in' ? tx + Math.cos(ang) * spread : tx,
-          y: mode === 'in' ? ty + Math.sin(ang) * spread : ty,
-          tx: tx, ty: ty,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.38,
-          s: Math.random() < 0.75 ? 1.1 : 1.7,
-          a: mode === 'in' ? 0.05 : (0.5 + Math.random() * 0.4),
-          life: 0, maxLife: 28,
-          col: 'rgba(' + g + ',' + (g + 2) + ',' + (g + 6) + ','
-        });
+  function sampleElementLetters(el, mode) {
+    var r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > H) return;
+    var w = Math.min(Math.ceil(r.width), 900);
+    var h = Math.min(Math.ceil(r.height), 400);
+    off.width = w; off.height = h;
+    var st = getComputedStyle(el);
+    octx.clearRect(0, 0, w, h);
+    octx.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily;
+    octx.fillStyle = '#fff';
+    octx.textBaseline = 'top';
+    var words = (el.textContent || '').trim().split(/\s+/);
+    var line = '', y = 2, lh = parseFloat(st.lineHeight) || parseFloat(st.fontSize) * 1.25;
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (octx.measureText(test).width > w - 4 && line) {
+        octx.fillText(line, 2, y); line = words[i]; y += lh;
+      } else { line = test; }
+    }
+    if (line) octx.fillText(line, 2, y);
+    var img = octx.getImageData(0, 0, w, h).data;
+    var step = W < 768 ? 3 : 2;
+    for (var py = 0; py < h; py += step) {
+      for (var px = 0; px < w; px += step) {
+        if (img[(py * w + px) * 4 + 3] > 90 && dust.length < 5500) {
+          var tx = r.left + px, ty = r.top + py;
+          var ang = Math.random() * Math.PI * 2;
+          var dist = 10 + Math.random() * 22;
+          var g = 195 + Math.floor(Math.random() * 55);
+          dust.push({
+            mode: mode,
+            x: mode === 'in' ? tx + Math.cos(ang) * dist : tx,
+            y: mode === 'in' ? ty + Math.sin(ang) * dist : ty,
+            tx: tx, ty: ty,
+            vx: Math.cos(ang) * (0.35 + Math.random() * 0.55),
+            vy: Math.sin(ang) * (0.35 + Math.random() * 0.55) - 0.15,
+            s: Math.random() < 0.7 ? 1.1 : 1.6,
+            life: 0, maxLife: mode === 'in' ? 38 : 30,
+            col: 'rgba(' + g + ',' + (g + 2) + ',' + (g + 6) + ','
+          });
+        }
       }
-    });
+    }
   }
+  function spawnAll(mode) {
+    document.querySelectorAll('.text-morph').forEach(function (el) {
+      sampleElementLetters(el, mode);
+    });
+    if (!running && dust.length > 0) { running = true; requestAnimationFrame(loop); }
+  }
+
   function loop() {
     ctx.clearRect(0, 0, W, H);
     for (var i = dust.length - 1; i >= 0; i--) {
@@ -737,33 +767,36 @@ import "../styles/global.css";
       p.life++;
       if (p.life >= p.maxLife) { dust.splice(i, 1); continue; }
       var t = p.life / p.maxLife;
+      var a = 0;
       if (p.mode === 'out') {
         p.x += p.vx; p.y += p.vy;
-        p.a = (1 - t) * 0.78;
+        a = Math.sin(Math.min(1, t * 1.4) * Math.PI * 0.5) * (1 - t) * 0.85;
       } else {
-        p.x += (p.tx - p.x) * 0.16;
-        p.y += (p.ty - p.y) * 0.16;
-        p.a = Math.sin(t * Math.PI) * 0.82;
+        p.x += (p.tx - p.x) * 0.13;
+        p.y += (p.ty - p.y) * 0.13;
+        a = Math.sin(t * Math.PI) * 0.88;
       }
-      ctx.fillStyle = p.col + p.a.toFixed(2) + ')';
+      ctx.fillStyle = p.col + a.toFixed(2) + ')';
       ctx.fillRect(p.x, p.y, p.s, p.s);
     }
     if (dust.length > 0) requestAnimationFrame(loop);
     else running = false;
   }
 
-  function start() { if (!running) { running = true; requestAnimationFrame(loop); } }
-
   document.addEventListener('click', function (e) {
     if (e.target.closest('.lbtn')) {
-      spawnPhase('out'); start();
-      setTimeout(function () { spawnPhase('in'); start(); }, 465);
+      spawnAll('out');
+      setTimeout(function () { spawnAll('in'); }, 500);
     }
   });
 })();
 </script>
 </body>
 </html>
+
+
+
+
 
 
 
