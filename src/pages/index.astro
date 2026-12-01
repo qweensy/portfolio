@@ -16,7 +16,7 @@ import "../styles/global.css";
     body { background:#060609; color:#f4f4f5; font-family:'Plus Jakarta Sans',sans-serif; overflow-x:hidden; }
     .aurora { position:fixed; inset:-15%; z-index:-1; pointer-events:none; background:radial-gradient(circle at 20% 25%,rgba(37,99,235,.32),transparent 45%),radial-gradient(circle at 80% 20%,rgba(124,58,237,.22),transparent 42%); animation:drift 12s ease-in-out infinite alternate; }
     @keyframes drift { 0%{transform:translate3d(-2%,-2%,0) scale(1)} 100%{transform:translate3d(3%,4%,0) scale(1.08)} }
-    .grid-bg { position:fixed; inset:0; z-index:-1; pointer-events:none; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:44px 44px; mask-image:radial-gradient(ellipse at center,black 40%,transparent 85%); }
+    .grid-bg { position:fixed; inset:0; z-index:-1; pointer-events:none;  background-size:44px 44px; mask-image:radial-gradient(ellipse at center,black 40%,transparent 85%); }
     #page-shell { background:rgba(11,11,16,.85); backdrop-filter:blur(24px); border:1px solid rgba(255,255,255,.1); box-shadow:0 30px 90px rgba(0,0,0,.85); }
     .bento { position:relative; overflow:hidden; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.09); transition:transform .25s ease,border-color .3s ease,box-shadow .3s ease; }
     .bento::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(350px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.22),transparent 65%); opacity:0; transition:opacity .3s ease; }
@@ -169,19 +169,7 @@ import "../styles/global.css";
       background: #060913 !important;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-color: #06080d;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: 0 0;
-    }
+    
 
     body {
       position: relative;
@@ -220,6 +208,25 @@ import "../styles/global.css";
     }
   });
 </script>
+<style id="perfect-uniform-grid">
+  @media (min-width: 1024px) {
+    html {
+      background: #06080d !important;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #06080d;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32'%3E%3Cpath d='M 32 0 L 0 0 0 32' fill='none' stroke='rgba(255,255,255,0.045)' stroke-width='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 32px 32px;
+      background-position: 0 0;
+    }
+  }
+</style>
 </head>
 <body class="px-4 py-6 sm:px-8 sm:py-12">
   <div class="aurora"></div><div class="grid-bg"></div>
@@ -598,6 +605,7 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
 
 
 
