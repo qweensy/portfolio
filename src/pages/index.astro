@@ -251,16 +251,17 @@ import "../styles/global.css";
 </style>
 
 
+
 <style id="mist-lang-morph">
   .text-morph {
-    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.46s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   .text-morph.switching {
     opacity: 0 !important;
-    filter: blur(7px) !important;
-    transform: translateY(-3px) scale(1.01) !important;
+    filter: blur(8px) !important;
+    transform: scale(0.992) !important;
   }
 </style>
 </head>
@@ -366,7 +367,7 @@ import "../styles/global.css";
       ru:{role:"Web Studio • Открыт для новых проектов",nav_prices:"Цены",nav_contact:"Контакты",badge:"⚡ Запуск за 48 ч • Фиксированная цена",h1:"Современные сайты и цифровые меню, которые приводят клиентов.",sub:"Я разрабатываю сверхбыстрые сайты для пекарен, кафе и бизнеса – понятные, мультиязычные и без переплат большим агентствам.",cta:"Обсудить сайт",see_demo:"Смотреть пример ↓",proj_h:"01 • Актуальный проект",click_open:"Нажмите, чтобы открыть ↗",p1:"Полноценный сайт с цифровым меню (фокачча, бурек, блюда), отметками веганских позиций (V), Google Картами и кнопкой звонка.",srv_h:"02 • Услуги и фиксированные цены",cnt_h:"03 • Контакты",fsub:"Веб-дизайн и цифровые решения • Ответ в течение 2 часов",s1:"Одностраничный сайт",s1d:"Цифровое меню, Google Карты, контакты и перевод на языки",s2:"Цифровое меню и QR",s2d:"Для столиков и витрин с готовым к печати QR-кодом",s3:"Google Maps Boost",s3d:"Оптимизация видимости в Google и локальном поиске",s4:"Пакет «Под ключ»",s4d:"Сайт + собственный домен + SSL + полная настройка",order:"Заказать →",close:"Закрыть",details:{s1:{price:"200 €",body:"Индивидуальный, сверхбыстрый сайт, созданный специально под смартфоны — ведь более 85 % ваших клиентов заходят с телефона. Посетители сразу видят меню или услуги, часы работы, маршрут в Google Картах, звонок в одно касание и полную мультиязычность (DE/EN/FR/UK). Идеально для локального бизнеса в Трире, который хочет выглядеть современно без дорогих агентств."},s2:{price:"150 €",body:"Больше никаких устаревших бумажных меню и трат на перепечатку при каждом изменении цен: гости просто сканируют QR-код на столике или витрине и мгновенно открывают современное меню с отметками веганских позиций (V), аллергенами и актуальными ценами. Идеально для кафе, пекарен и ресторанов — макеты QR-табличек для печати уже включены."},s3:{price:"100 €",body:"Более 80 % локальных клиентов сначала ищут заведение в Google Картах. Я профессионально настрою и оптимизирую ваш профиль Google Business под Трир и регион: точные категории, поисковые запросы, часы работы и локальная видимость. Идеально для кафе, пекарен, салонов и сервисов, которым нужен стабильный поток клиентов без затрат на рекламу."},s4:{price:"500 €",body:"Полный пакет «под ключ» для уверенного цифрового старта в Трире: вы получаете готовый сайт, встроенное цифровое QR-меню, собственный домен .de, SSL-защиту, а также индексацию в Google и локальное SEO. Идеально для открытия или обновления бизнеса — всё настроено за 48 часов без ежемесячной абонплаты."}}}
     };
     var cur="de",btns=document.querySelectorAll(".lbtn"),act=btns.item(0);
-    btns.forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l"),t=d[l];if(!t||b===act)return;fly(act,b);act.classList.remove("active","text-white");act.classList.add("text-zinc-400");b.classList.add("active","text-white");b.classList.remove("text-zinc-400");act=b;cur=l;document.documentElement.lang=l;var ms=document.querySelectorAll(".text-morph");ms.forEach(function(el){el.classList.add("switching")});setTimeout(function(){document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(t[k])e.textContent=t[k]});ms.forEach(function(el){el.classList.remove("switching")})},450)})});
+    btns.forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l"),t=d[l];if(!t||b===act)return;fly(act,b);act.classList.remove("active","text-white");act.classList.add("text-zinc-400");b.classList.add("active","text-white");b.classList.remove("text-zinc-400");act=b;cur=l;document.documentElement.lang=l;var ms=document.querySelectorAll(".text-morph");ms.forEach(function(el){el.classList.add("switching")});setTimeout(function(){document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(t[k])e.textContent=t[k]});ms.forEach(function(el){el.classList.remove("switching")})},460)})});
     var pm=document.getElementById("photo-modal");
     document.getElementById("open-photo").addEventListener("click",function(){pm.classList.add("open")});
     document.getElementById("close-photo").addEventListener("click",function(){pm.classList.remove("open")});
@@ -681,6 +682,7 @@ import "../styles/global.css";
 </script>
 
 
+
 <script id="lang-mist-particles">
 (function () {
   var cvs = document.createElement('canvas');
@@ -698,25 +700,31 @@ import "../styles/global.css";
   resize();
   window.addEventListener('resize', resize);
 
-  function spawnMicroDust() {
+  function spawnPhase(mode) {
     var isMobile = W < 768;
     var maxTotal = isMobile ? 2200 : 4500;
     document.querySelectorAll('.text-morph').forEach(function (el) {
       if (dust.length >= maxTotal) return;
       var r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > H) return;
-      var count = Math.min(900, Math.max(120, Math.floor((r.width * r.height) / 26)));
+      var count = Math.min(850, Math.max(110, Math.floor((r.width * r.height) / 28)));
       for (var i = 0; i < count; i++) {
         if (dust.length >= maxTotal) break;
-        var g = 185 + Math.floor(Math.random() * 65);
+        var g = 188 + Math.floor(Math.random() * 62);
+        var tx = r.left + Math.random() * r.width;
+        var ty = r.top + Math.random() * r.height;
+        var spread = 14 + Math.random() * 18;
+        var ang = Math.random() * Math.PI * 2;
         dust.push({
-          x: r.left + Math.random() * r.width,
-          y: r.top + Math.random() * r.height,
-          vx: (Math.random() - 0.5) * 0.42,
-          vy: (Math.random() - 0.5) * 0.36,
+          mode: mode,
+          x: mode === 'in' ? tx + Math.cos(ang) * spread : tx,
+          y: mode === 'in' ? ty + Math.sin(ang) * spread : ty,
+          tx: tx, ty: ty,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.38,
           s: Math.random() < 0.75 ? 1.1 : 1.7,
-          a: 0.45 + Math.random() * 0.45,
-          d: 0.011 + Math.random() * 0.009,
+          a: mode === 'in' ? 0.05 : (0.5 + Math.random() * 0.4),
+          life: 0, maxLife: 28,
           col: 'rgba(' + g + ',' + (g + 2) + ',' + (g + 6) + ','
         });
       }
@@ -726,10 +734,17 @@ import "../styles/global.css";
     ctx.clearRect(0, 0, W, H);
     for (var i = dust.length - 1; i >= 0; i--) {
       var p = dust[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.a -= p.d;
-      if (p.a <= 0) { dust.splice(i, 1); continue; }
+      p.life++;
+      if (p.life >= p.maxLife) { dust.splice(i, 1); continue; }
+      var t = p.life / p.maxLife;
+      if (p.mode === 'out') {
+        p.x += p.vx; p.y += p.vy;
+        p.a = (1 - t) * 0.78;
+      } else {
+        p.x += (p.tx - p.x) * 0.16;
+        p.y += (p.ty - p.y) * 0.16;
+        p.a = Math.sin(t * Math.PI) * 0.82;
+      }
       ctx.fillStyle = p.col + p.a.toFixed(2) + ')';
       ctx.fillRect(p.x, p.y, p.s, p.s);
     }
@@ -737,16 +752,21 @@ import "../styles/global.css";
     else running = false;
   }
 
+  function start() { if (!running) { running = true; requestAnimationFrame(loop); } }
+
   document.addEventListener('click', function (e) {
     if (e.target.closest('.lbtn')) {
-      spawnMicroDust();
-      if (!running) { running = true; requestAnimationFrame(loop); }
+      spawnPhase('out'); start();
+      setTimeout(function () { spawnPhase('in'); start(); }, 465);
     }
   });
 })();
 </script>
 </body>
 </html>
+
+
+
 
 
 
