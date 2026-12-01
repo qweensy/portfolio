@@ -256,9 +256,9 @@ import "../styles/global.css";
 
 <style id="mist-lang-morph">
   .text-morph {
-    transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.68s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) !important;
     will-change: opacity, filter, transform;
   }
   .text-morph.switching {
@@ -746,7 +746,7 @@ import "../styles/global.css";
             vx: Math.cos(ang) * (0.35 + Math.random() * 0.55),
             vy: Math.sin(ang) * (0.35 + Math.random() * 0.55) - 0.15,
             s: Math.random() < 0.7 ? 1.1 : 1.6,
-            life: 0, maxLife: mode === 'in' ? 38 : 30,
+            life: 0, maxLife: mode === 'in' ? 56 : 28,
             col: 'rgba(' + g + ',' + (g + 2) + ',' + (g + 6) + ','
           });
         }
@@ -772,8 +772,8 @@ import "../styles/global.css";
         p.x += p.vx; p.y += p.vy;
         a = Math.sin(Math.min(1, t * 1.4) * Math.PI * 0.5) * (1 - t) * 0.85;
       } else {
-        p.x += (p.tx - p.x) * 0.13;
-        p.y += (p.ty - p.y) * 0.13;
+        p.x += (p.tx - p.x) * 0.085;
+        p.y += (p.ty - p.y) * 0.085;
         a = Math.sin(t * Math.PI) * 0.88;
       }
       ctx.fillStyle = p.col + a.toFixed(2) + ')';
@@ -793,6 +793,7 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
 
 
 
