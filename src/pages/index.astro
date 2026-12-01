@@ -680,13 +680,14 @@ import "../styles/global.css";
   })();
 </script>
 
+
 <script id="lang-mist-particles">
 (function () {
   var cvs = document.createElement('canvas');
   cvs.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
   document.body.appendChild(cvs);
   var ctx = cvs.getContext('2d');
-  var W = 0, H = 0, puffs = [], running = false;
+  var W = 0, H = 0, dust = [], running = false;
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -697,52 +698,48 @@ import "../styles/global.css";
   resize();
   window.addEventListener('resize', resize);
 
-  function spawnFogOnPlace() {
+  function spawnMicroDust() {
+    var isMobile = W < 768;
+    var maxTotal = isMobile ? 2200 : 4500;
     document.querySelectorAll('.text-morph').forEach(function (el) {
+      if (dust.length >= maxTotal) return;
       var r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > H) return;
-      var count = Math.min(48, Math.max(10, Math.floor((r.width * r.height) / 550)));
+      var count = Math.min(900, Math.max(120, Math.floor((r.width * r.height) / 26)));
       for (var i = 0; i < count; i++) {
-        var shade = 205 + Math.floor(Math.random() * 45);
-        puffs.push({
+        if (dust.length >= maxTotal) break;
+        var g = 185 + Math.floor(Math.random() * 65);
+        dust.push({
           x: r.left + Math.random() * r.width,
           y: r.top + Math.random() * r.height,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.18,
-          r: 8 + Math.random() * 14,
-          grow: 0.35 + Math.random() * 0.3,
-          alpha: 0.16 + Math.random() * 0.12,
-          decay: 0.006 + Math.random() * 0.004,
-          rgb: shade + ',' + (shade + 3) + ',' + (shade + 8)
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.36,
+          s: Math.random() < 0.75 ? 1.1 : 1.7,
+          a: 0.45 + Math.random() * 0.45,
+          d: 0.011 + Math.random() * 0.009,
+          col: 'rgba(' + g + ',' + (g + 2) + ',' + (g + 6) + ','
         });
       }
     });
   }
   function loop() {
     ctx.clearRect(0, 0, W, H);
-    for (var i = puffs.length - 1; i >= 0; i--) {
-      var p = puffs[i];
+    for (var i = dust.length - 1; i >= 0; i--) {
+      var p = dust[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.r += p.grow;
-      p.alpha -= p.decay;
-      if (p.alpha <= 0) { puffs.splice(i, 1); continue; }
-      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      g.addColorStop(0, 'rgba(' + p.rgb + ',' + p.alpha.toFixed(3) + ')');
-      g.addColorStop(0.55, 'rgba(' + p.rgb + ',' + (p.alpha * 0.45).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(' + p.rgb + ',0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
+      p.a -= p.d;
+      if (p.a <= 0) { dust.splice(i, 1); continue; }
+      ctx.fillStyle = p.col + p.a.toFixed(2) + ')';
+      ctx.fillRect(p.x, p.y, p.s, p.s);
     }
-    if (puffs.length > 0) requestAnimationFrame(loop);
+    if (dust.length > 0) requestAnimationFrame(loop);
     else running = false;
   }
 
   document.addEventListener('click', function (e) {
     if (e.target.closest('.lbtn')) {
-      spawnFogOnPlace();
+      spawnMicroDust();
       if (!running) { running = true; requestAnimationFrame(loop); }
     }
   });
@@ -750,6 +747,8 @@ import "../styles/global.css";
 </script>
 </body>
 </html>
+
+
 
 
 
